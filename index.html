@@ -58,6 +58,15 @@ header p{margin:6px 0 0;color:var(--mute)}
 .gsign{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;background:#fff;color:#1f1f1f;border:0;border-radius:999px;font:600 14px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}.gsign svg{width:22px;height:22px;flex:none}.gsign:disabled{opacity:.7;cursor:default}.gsign:hover:not(:disabled){background:#f1f3f4}
 .lobby>.gsign{position:absolute;left:16px;top:104px}@media (max-width:560px){.lobby>.gsign{top:92px;left:auto;right:16px;padding:8px 12px 8px 8px;font-size:12.5px}.lobby>.gsign svg{width:18px;height:18px}}
 .accb{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(77,141,255,.08);border:1px solid rgba(77,141,255,.28)}.accb.guest{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}.accb>div{flex:1;display:flex;flex-direction:column;gap:2px}.accb small{color:var(--mute);font-size:12.5px}.accb .gi svg{width:26px;height:26px;display:block}.accb .ghost{flex:none}@media (max-width:560px){.accb{flex-wrap:wrap}.accb .gsign{width:100%;justify-content:center}}
+.frbtn{position:absolute;right:16px;top:80px;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;background:rgba(8,11,18,.74);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}.frbtn i{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:700 12px/20px "Chakra Petch",sans-serif;font-style:normal;text-align:center}.frbtn:disabled{opacity:.5}
+@media (max-width:560px){.frbtn{top:150px;left:16px;right:auto;padding:7px 12px 7px 9px;font-size:13.5px}}
+.frc .fme{margin:0 0 4px;color:var(--mute)}.frc .fme b{color:#ffcf5a;font-size:17px}.mini{padding:4px 10px!important;font-size:12.5px!important;min-width:0!important}
+.fh{margin:16px 0 8px;font-size:15px;color:var(--ink)}.fh i{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#ff3b30;color:#fff;font:700 12px/20px sans-serif;font-style:normal;text-align:center;margin-left:4px}.frow.req{border-color:rgba(255,165,58,.45);background:rgba(255,165,58,.07)}#fres .frow{background:rgba(143,208,255,.06)}
+.frc .fadd{display:flex;gap:10px;margin:14px 0}.frc .fadd input{flex:1;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid #2a3142;background:#0b0f18;color:var(--ink);font:700 17px "Noto Sans TC",sans-serif}
+.frow{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:8px}.frow .fnm{flex:1;display:flex;flex-direction:column}.frow small{color:var(--mute);font-size:12.5px}.frow .fdel{padding:6px 10px;min-width:0}
+.fdot{width:10px;height:10px;border-radius:50%;background:#4a5263;flex:none}.fdot.on{background:#38d67a;box-shadow:0 0 8px #38d67a}.fempty{color:var(--mute);text-align:center;padding:14px 0}
+.card.duel{text-align:center}.dwait{color:var(--mute);display:flex;align-items:center;justify-content:center;gap:10px}.dwait i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--acc);animation:dspin .8s linear infinite}@keyframes dspin{to{transform:rotate(360deg)}}
+#dinv{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:150;width:min(92vw,380px);padding:14px 16px;border-radius:16px;background:rgba(12,16,26,.97);border:1px solid rgba(255,165,58,.55);box-shadow:0 14px 40px rgba(0,0,0,.6);color:var(--ink);text-align:center;animation:dinv .3s ease-out}#dinv p{margin:4px 0 2px;font-size:16px}#dinv small{color:var(--mute)}#dinv div{display:flex;gap:10px;justify-content:center;margin-top:10px}#dinv button{min-width:96px}.dvs{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--acc);color:#1a1006;font:800 12px "Chakra Petch",sans-serif;letter-spacing:.08em}@keyframes dinv{from{transform:translate(-50%,-20px);opacity:0}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:200;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:rgba(12,16,26,.96);border:1px solid rgba(255,255,255,.16);color:var(--ink);font:500 14.5px "Noto Sans TC",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .25s,transform .25s;word-break:break-all}#toast.on{opacity:1;transform:translate(-50%,0)}
 .ava svg{display:block;width:100%;height:100%}
 .prof b{display:block;font-size:18px;line-height:1.2}.prof span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
@@ -670,13 +679,13 @@ function cloudSave(now){if(ACC.st!=='in'||!FB)return Promise.resolve();clearTime
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&ACC.st==='in'&&ACC.dirty)cloudSave(1)});
 let FB=null,fbP=null;
 function fbLoad(){if(!FB_CFG)return Promise.reject(Object.assign(new Error('nocfg'),{code:'nocfg'}));
-  return fbP||(fbP=Promise.all(['app','auth','firestore-lite'].map(n=>import(FBB+n+'.js'))).then(([A,U,F])=>{const app=A.initializeApp(FB_CFG),auth=U.getAuth(app);FB={U,F,auth,db:F.getFirestore(app)};U.onAuthStateChanged(auth,onAuth);U.getRedirectResult(auth).catch(()=>{});return FB}).catch(e=>{fbP=null;throw e}))}
+  return fbP||(fbP=Promise.all(['app','auth','firestore'].map(n=>import(FBB+n+'.js'))).then(([A,U,F])=>{const app=A.initializeApp(FB_CFG),auth=U.getAuth(app);FB={U,F,auth,db:F.getFirestore(app)};U.onAuthStateChanged(auth,onAuth);U.getRedirectResult(auth).catch(()=>{});return FB}).catch(e=>{fbP=null;throw e}))}
 const hasProgress=g=>g.races>0||g.gold>0||g.rp>0||g.pts>0||(g.cars||[]).length>1;
 function setProf(o){const n=Object.assign(JSON.parse(PROF0),o);if(n.pts==null){n.pts=n.coins||0;delete n.coins}prof=n;if(prof.vol)Object.assign(vol,prof.vol);profChanged()}
 function profChanged(){try{if(S!=='lobby'||MM)return}catch(e){return}const t=TRACKS.find(x=>x.id===prof.track);if(t)curTrack=t;if(ov.querySelector('.pcard'))showProfile();else if(ov.className==='lob')showTitle()}
 function useAccount(uid){ACC.uid=uid;if(uid)LS.set('nightline.uid',uid);else{LS.del('nightline.uid');LS.del('nightline.user')}setProf(loadProf(profKey()))}
 async function onAuth(u){
-  if(!u){ACC.user=null;ACC.st='guest';if(ACC.uid)useAccount('');accRefresh();return}
+  if(!u){ACC.user=null;ACC.st='guest';socialStop();if(ACC.uid)useAccount('');accRefresh();return}
   ACC.user={name:u.displayName||'',mail:u.email||'',photo:u.photoURL||''};LS.set('nightline.user',JSON.stringify({name:ACC.user.name,photo:ACC.user.photo}));
   ACC.st='sync';if(ACC.uid!==u.uid)useAccount(u.uid);accRefresh();
   await cloudSync(true)}
@@ -685,7 +694,7 @@ let syncRetry=0;
 async function cloudSync(first){const uid=ACC.uid;if(!uid||!FB||!ACC.user)return;const key='nightline.acct.'+uid,raw=LS.get(key),hadLocal=raw!=null;let lo={};try{lo=JSON.parse(raw||'{}')}catch(e){}const localT=lo._ns?0:(lo._t||0);
   try{const F=FB.F,snap=await F.getDoc(F.doc(FB.db,'players',uid));if(ACC.uid!==uid)return;
     const cloud=snap.exists()?JSON.parse(snap.data().data||'{}'):null;
-    ACC.st='in';const wasOff=ACC.off;ACC.off=0;clearTimeout(syncRetry);
+    ACC.st='in';const wasOff=ACC.off;ACC.off=0;clearTimeout(syncRetry);setTimeout(socialStart,0);
     if(cloud&&(!hadLocal||(cloud._t||0)>=localT)){setProf(cloud);LS.set(key,JSON.stringify(prof));ACC.syncT=Date.now()}
     else if(!cloud&&!hadLocal){const g=loadProf(GUEST);let moved=false;if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST);moved=true}
       if((!prof.name||prof.name==='車手')&&ACC.user&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
@@ -710,6 +719,7 @@ async function gLogin(){if(ACC.st==='wait')return;ACC.st='wait';accRefresh();
   catch(e){const c=e&&e.code||'';if(FB&&(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')){try{await FB.U.signInWithRedirect(FB.auth,new FB.U.GoogleAuthProvider());return}catch(e2){e=e2}}
     if(ACC.st==='wait')ACC.st=ACC.user?'in':'guest';const m=authMsg(e);if(m)toast(m,6500);accRefresh()}}
 async function gLogout(){if(!FB)return;try{await cloudSave(1)}catch(e){}try{await FB.U.signOut(FB.auth)}catch(e){toast('登出失敗，請再試一次')}}
+const FRI='<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="9" cy="8" r="3.6" fill="#8fd0ff"/><path d="M2.5 19c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6z" fill="#8fd0ff"/><circle cx="16.5" cy="9" r="2.8" fill="#ffa53a"/><path d="M14.2 13.6c.7-.2 1.5-.3 2.3-.3 2.7 0 4.8 1.7 5.3 4.7h-5.1c-.3-1.8-1.2-3.3-2.5-4.4z" fill="#ffa53a"/></svg>';
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 const accAva=()=>ACC.uid&&ACC.user&&ACC.user.photo?`<img src="${esc(ACC.user.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const accLine=()=>ACC.st==='in'?(ACC.off?'<em class="gst off">☁ 未同步</em>':'<em class="gst">☁ 已同步</em>'):ACC.st==='sync'?'<em class="gst">☁ 同步中…</em>':'';
@@ -720,6 +730,115 @@ function accBox(){if(!FB_CFG)return '';
 function accRefresh(){const a=ov.querySelector('.accb');if(a)a.outerHTML=accBox();const g=ov.querySelector('.lobby>.gsign');if(g)g.outerHTML=accLobby()||'<i hidden></i>';else if(ov.className==='lob'&&!ACC.uid&&FB_CFG){const l=ov.querySelector('.lobby');if(l)l.insertAdjacentHTML('beforeend',accLobby())}
   const q=ov.querySelector('.prof .gst');if(q)q.outerHTML=accLine()||'<i hidden></i>';else{const nb=ov.querySelector('.prof b');if(nb&&accLine())nb.insertAdjacentHTML('afterend',accLine())}
   const av=ov.querySelector('.prof .ava');if(av){const im=av.querySelector('img');if(!im&&accAva())av.insertAdjacentHTML('beforeend',accAva());else if(im&&!ACC.uid)im.remove()}}
+/* ---- friends and 1v1 races. Firestore: profiles/{uid} (public, searchable by name pieces), freq/{to}/in/{from} (friend requests), friends/{uid}/list/{fid}, rooms/{id} + rooms/{id}/st/{uid} ---- */
+const SO={off:0,uid:null,unsub:[],friends:{},fprof:{},funsub:{},reqs:{},sent:{},res:null,q:'',invite:null,room:null,roomUnsub:null,stUnsub:null,beat:0,wt:0};
+let DU=null,FST=null;
+const srvNow=()=>Date.now()+SO.off;
+async function socialStart(){if(!FB||!ACC.uid||ACC.st!=='in'||SO.uid===ACC.uid)return;socialStop();SO.uid=ACC.uid;const F=FB.F,db=FB.db,uid=ACC.uid;
+  await pubProfile(true);if(SO.uid!==uid)return;
+  SO.unsub.push(F.onSnapshot(F.collection(db,'friends',uid,'list'),qs=>{const m={};qs.forEach(d=>{m[d.id]=d.data()});SO.friends=m;watchFriends();frRefresh()},()=>{}));
+  let rq0=1;SO.unsub.push(F.onSnapshot(F.collection(db,'freq',uid,'in'),qs=>{const m={};qs.forEach(d=>{m[d.id]=d.data()});const nw=Object.keys(m).filter(k=>!SO.reqs[k]);SO.reqs=m;
+    if(nw.length&&!(S==='race'||S==='grid'))toast(rq0&&nw.length>1?`你有 ${nw.length} 個好友申請，到「好友」看看`:`${m[nw[0]].name||'有人'} 想加你為好友，到「好友」同意吧`,5000);rq0=0;frRefresh();lobbyBadge()},()=>{}));
+  SO.unsub.push(F.onSnapshot(F.query(F.collection(db,'rooms'),F.where('guest','==',uid),F.where('state','==','invite')),qs=>{let b=null;qs.forEach(d=>{const r=d.data();if(srvNow()-(r.at||0)<90000&&(!b||r.at>b.at))b={id:d.id,...r}});SO.invite=b;invRefresh();lobbyBadge()},()=>{}));
+  clearInterval(SO.beat);SO.beat=setInterval(()=>{if(document.visibilityState==='visible'){pubProfile(false);invRefresh()}},60000);frRefresh()}
+function socialStop(){for(const u of SO.unsub)try{u()}catch(e){}SO.unsub=[];for(const k in SO.funsub)try{SO.funsub[k]()}catch(e){}SO.funsub={};SO.friends={};SO.fprof={};SO.reqs={};SO.sent={};SO.res=null;SO.invite=null;SO.uid=null;SO.rtt=null;SO.off=0;clearInterval(SO.beat);closeRoom();const d=document.getElementById('dinv');if(d)d.remove()}
+const myName=()=>String(prof.name||'車手').trim().slice(0,16)||'車手',normQ=x=>String(x||'').trim().toLowerCase().slice(0,16);
+function nameGrams(n){n=normQ(n);const o=new Set();for(let i=0;i<n.length;i++)for(let j=i+1;j<=n.length;j++)o.add(n.slice(i,j));return [...o].slice(0,160)}
+/* clock offset to the server: the server stamps 'seen' while the write is in flight, so compare it with the middle of the round trip and keep the tightest sample */
+async function pubProfile(first){if(!FB||!ACC.uid||ACC.st!=='in')return;const F=FB.F,uid=ACC.uid,ref=F.doc(FB.db,'profiles',uid);
+  for(let k=0;k<(first?3:1);k++)try{const t0=Date.now();await F.setDoc(ref,{name:myName(),ng:nameGrams(myName()),rp:prof.rp|0,car:prof.car||'',seen:F.serverTimestamp()},{merge:true});const t1=Date.now();
+    const d=await(F.getDocFromServer||F.getDoc)(ref),t=d.exists()&&d.data().seen;if(t&&t.toMillis&&t1-t0<(SO.rtt??1e9)){SO.rtt=t1-t0;SO.off=t.toMillis()-(t0+t1)/2}}catch(e){break}}
+function watchFriends(){const F=FB.F;for(const fid in SO.friends)if(!SO.funsub[fid])SO.funsub[fid]=F.onSnapshot(F.doc(FB.db,'profiles',fid),d=>{if(d.exists())SO.fprof[fid]=d.data();frRefresh()},()=>{});
+  for(const fid in SO.funsub)if(!SO.friends[fid]){try{SO.funsub[fid]()}catch(e){}delete SO.funsub[fid];delete SO.fprof[fid]}}
+const frOn=fid=>{const p=SO.fprof[fid],t=p&&p.seen&&p.seen.toMillis?p.seen.toMillis():0;return srvNow()-t<150000?1:0};
+function frList(){const ids=Object.keys(SO.friends);if(!ids.length)return '<p class="fempty">還沒有好友。在上面搜尋朋友的名字，按「申請好友」吧！</p>';
+  return ids.sort((a,b)=>frOn(b)-frOn(a)).map(fid=>{const f=SO.friends[fid],p=SO.fprof[fid]||{},on=frOn(fid);
+    return `<div class="frow"><span class="fdot${on?' on':''}"></span><div class="fnm"><b>${esc(p.name||f.name||'車手')}</b><small>${tierName(tierI(p.rp|0))}・${on?'線上':'離線'}</small></div><button data-a="duel:${fid}">一對一</button><button class="ghost fdel" data-a="fdel:${fid}" title="刪除好友" aria-label="刪除好友">✕</button></div>`}).join('')}
+function frReqs(){const ids=Object.keys(SO.reqs);if(!ids.length)return '';
+  return `<h3 class="fh">好友申請 <i>${ids.length}</i></h3>`+ids.map(fid=>{const r=SO.reqs[fid];return `<div class="frow req"><div class="fnm"><b>${esc(r.name||'車手')}</b><small>${tierName(tierI(r.rp|0))}・想加你為好友</small></div><button data-a="facc:${fid}">同意</button><button class="ghost" data-a="fdec:${fid}">拒絕</button></div>`}).join('')}
+function frRes(){const R=SO.res;if(R==null)return '';if(R==='…')return '<p class="fempty"><span class="dwait"><i></i>搜尋中…</span></p>';if(!R.length)return `<p class="fempty">找不到叫「${esc(SO.q)}」的車手。名字要打對喔（對方要登入過一次遊戲）。</p>`;
+  return R.map(r=>{const st=SO.friends[r.id]?'<button class="ghost" disabled>已是好友</button>':SO.reqs[r.id]?`<button data-a="facc:${r.id}">同意</button>`:SO.sent[r.id]?'<button class="ghost" disabled>已申請</button>':`<button data-a="freq:${r.id}">申請好友</button>`;
+    return `<div class="frow"><span class="fdot${frOnP(r)?' on':''}"></span><div class="fnm"><b>${esc(r.name)}</b><small>${tierName(tierI(r.rp|0))}</small></div>${st}</div>`}).join('')}
+function frRefresh(){const l=document.getElementById('flist');if(l)l.innerHTML=frList();const q=document.getElementById('freqs');if(q)q.innerHTML=frReqs();const r=document.getElementById('fres');if(r)r.innerHTML=frRes()}
+const frOnP=p=>{const t=p&&p.seen&&p.seen.toMillis?p.seen.toMillis():0;return srvNow()-t<150000};
+function showFriends(){ov.className='';
+  if(!ACC.uid||ACC.st!=='in'){ov.innerHTML=`<div class="card wide frc"><h2>好友 <span>FRIENDS</span></h2><p>用 Google 帳號登入後，就能加好友、跟好友一對一比賽。</p>${FB_CFG?`<button class="gsign" data-a="glogin">${GICON}<span>使用 Google 帳號登入</span></button>`:''}<div class="btns"><button data-a="title" class="ghost">返回大廳</button></div></div>`;ov.hidden=false;return}
+  ov.innerHTML=`<div class="card wide frc"><h2>好友 <span>FRIENDS</span></h2>
+  <p class="fme">朋友搜尋你的名字：<b>${esc(myName())}</b>　<button class="ghost mini" data-a="rename">改名字</button></p>
+  <div class="fadd"><input id="fin" maxlength="16" placeholder="輸入朋友的名字" autocomplete="off" spellcheck="false" aria-label="朋友的名字" value="${esc(SO.q)}"><button data-a="fsearch">搜尋</button></div>
+  <div id="fres">${frRes()}</div><div id="freqs">${frReqs()}</div>
+  <h3 class="fh">我的好友</h3><div id="flist">${frList()}</div>
+  <p class="note">一對一使用目前選的賽道：<b>${curTrack.zh}</b>・1 圈。對方開著遊戲才收得到邀請。贏了 +300 金幣，輸了也有 +100。</p>
+  <div class="btns"><button data-a="title" class="ghost">返回大廳</button></div></div>`;ov.hidden=false;
+  const i=document.getElementById('fin');if(i)i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')searchName(i.value)})}
+async function searchName(q){q=normQ(q);SO.q=String(document.getElementById('fin')?.value||q).trim();if(!q){SO.res=null;frRefresh();return}SO.res='…';frRefresh();
+  try{const F=FB.F,db=FB.db,qs=await F.getDocs(F.query(F.collection(db,'profiles'),F.where('ng','array-contains',q),F.limit(20)));let R=[];qs.forEach(d=>{if(d.id!==ACC.uid)R.push({id:d.id,...d.data()})});
+    const sc=r=>{const n=normQ(r.name);return n===q?0:n.startsWith(q)?1:2};R.sort((a,b)=>sc(a)-sc(b)||frOnP(b)-frOnP(a)||String(a.name).length-String(b.name).length);R=R.slice(0,12);
+    await Promise.all(R.map(async r=>{if(SO.friends[r.id]||SO.reqs[r.id]||SO.sent[r.id])return;try{const d=await F.getDoc(F.doc(db,'freq',r.id,'in',ACC.uid));if(d.exists())SO.sent[r.id]=1}catch(e){}}));
+    SO.res=R}catch(e){SO.res=null;toast('搜尋失敗（'+(e.code||e.message)+'）',6000)}frRefresh()}
+async function sendReq(fid){if(SO.reqs[fid])return acceptReq(fid);const F=FB.F;SO.sent[fid]=1;frRefresh();
+  try{await F.setDoc(F.doc(FB.db,'freq',fid,'in',ACC.uid),{name:myName(),rp:prof.rp|0,t:Date.now()});toast('已送出好友申請，等對方同意')}catch(e){delete SO.sent[fid];frRefresh();toast('申請失敗（'+(e.code||e.message)+'）',6000)}}
+async function acceptReq(fid){const F=FB.F,db=FB.db,r=SO.reqs[fid]||{},nm=(SO.fprof[fid]||{}).name||r.name||'車手';
+  try{await F.setDoc(F.doc(db,'friends',ACC.uid,'list',fid),{name:nm,t:Date.now()});await F.setDoc(F.doc(db,'friends',fid,'list',ACC.uid),{name:myName(),t:Date.now()});
+    await F.deleteDoc(F.doc(db,'freq',ACC.uid,'in',fid)).catch(()=>{});await F.deleteDoc(F.doc(db,'freq',fid,'in',ACC.uid)).catch(()=>{});toast('你和 '+nm+' 成為好友了！')}catch(e){toast('同意失敗（'+(e.code||e.message)+'）',6000)}}
+async function declineReq(fid){try{await FB.F.deleteDoc(FB.F.doc(FB.db,'freq',ACC.uid,'in',fid))}catch(e){toast('操作失敗，請再試一次')}}
+async function delFriend(fid){const nm=(SO.fprof[fid]||{}).name||(SO.friends[fid]||{}).name||'這位好友';if(!confirm('確定要刪除好友「'+nm+'」嗎？'))return;
+  try{const F=FB.F;await F.deleteDoc(F.doc(FB.db,'friends',ACC.uid,'list',fid));await F.deleteDoc(F.doc(FB.db,'friends',fid,'list',ACC.uid)).catch(()=>{});delete SO.sent[fid];toast('已刪除好友')}catch(e){toast('刪除失敗，請再試一次')}}
+async function sendInvite(fid){if(SO.room||!FB||ACC.st!=='in')return;const F=FB.F,p=SO.fprof[fid]||{},f=SO.friends[fid]||{},nm=p.name||f.name||'車手';
+  try{const r=await F.addDoc(F.collection(FB.db,'rooms'),{host:ACC.uid,guest:fid,hostName:String(prof.name).slice(0,24),guestName:nm,track:curTrack.id,hostCar:prof.car||'',state:'invite',at:srvNow()});
+    SO.room={id:r.id,host:true,opp:fid,oppName:nm,track:curTrack.id};watchRoom();showWait()}catch(e){toast('邀請失敗（'+(e.code||e.message)+'）',6000)}}
+function showWait(){const R=SO.room;if(!R)return;ov.className='';const t=TRACKS.find(x=>x.id===R.track)||curTrack;
+  ov.innerHTML=`<div class="card duel"><h2>一對一 <span>1 VS 1</span></h2><p>已邀請 <b>${esc(R.oppName)}</b>・${t.zh}・1 圈</p><p class="dwait"><i></i>等待對方接受…</p><div class="btns"><button data-a="dcancel" class="ghost">取消邀請</button></div></div>`;ov.hidden=false;
+  clearTimeout(SO.wt);SO.wt=setTimeout(()=>{if(SO.room&&SO.room.host&&!SO.room.go){cancelInvite();toast('對方沒有回應，邀請已取消')}},90000)}
+function watchRoom(){const F=FB.F;if(SO.roomUnsub)SO.roomUnsub();const id=SO.room.id;SO.roomUnsub=F.onSnapshot(F.doc(FB.db,'rooms',id),d=>{if(d.exists()&&SO.room&&SO.room.id===id)roomChange(d.data())},()=>{})}
+async function roomChange(r){const R=SO.room;
+  if(r.state==='decline'&&R.host){closeRoom();toast(R.oppName+' 拒絕了邀請');showFriends()}
+  else if(r.state==='cancel'&&!R.host&&!R.go){closeRoom();toast('對方取消了邀請');if(S==='lobby')showTitle()}
+  else if(r.state==='accept'&&R.host&&!R.sent){R.sent=1;try{await FB.F.updateDoc(FB.F.doc(FB.db,'rooms',R.id),{state:'go',start:srvNow()+6500})}catch(e){closeRoom();toast('開始比賽失敗，請再試一次')}}
+  else if(r.state==='go'&&!R.go&&r.start){R.go=1;R.start=r.start;R.oppCar=R.host?r.guestCar:r.hostCar;R.track=r.track;startDuel()}}
+async function cancelInvite(){const R=SO.room;if(!R)return;closeRoom();try{await FB.F.updateDoc(FB.F.doc(FB.db,'rooms',R.id),{state:'cancel'})}catch(e){}showFriends()}
+function closeRoom(){if(SO.roomUnsub){try{SO.roomUnsub()}catch(e){}SO.roomUnsub=null}if(SO.stUnsub){try{SO.stUnsub()}catch(e){}SO.stUnsub=null}clearTimeout(SO.wt);SO.room=null}
+function invRefresh(){const I=SO.invite,el=document.getElementById('dinv');let ok=false;try{ok=!!I&&!SO.room&&!MM&&(S==='lobby'||S==='results')&&srvNow()-(I.at||0)<90000}catch(e){}
+  if(!ok){if(el)el.remove();return}if(el&&el.dataset.id===I.id)return;if(el)el.remove();const t=TRACKS.find(x=>x.id===I.track);
+  document.body.insertAdjacentHTML('beforeend',`<div id="dinv" data-id="${I.id}" role="dialog" aria-label="一對一邀請"><span class="dvs">1 VS 1</span><p><b>${esc(I.hostName)}</b> 邀請你一對一！</p><small>${t?t.zh:''}・1 圈</small><div><button data-d="acc">接受</button><button data-d="dec" class="ghost">拒絕</button></div></div>`);try{sfx.jingle(true)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('#dinv [data-d]');if(!b)return;try{audioInit()}catch(e2){}if(b.dataset.d==='acc')acceptInvite();else declineInvite()});
+async function acceptInvite(){const I=SO.invite;if(!I||SO.room)return;SO.invite=null;invRefresh();SO.room={id:I.id,host:false,opp:I.host,oppName:I.hostName,track:I.track};watchRoom();
+  try{await FB.F.updateDoc(FB.F.doc(FB.db,'rooms',I.id),{state:'accept',guestCar:prof.car||''})}catch(e){closeRoom();toast('接受失敗（'+(e.code||e.message)+'）',6000);return}
+  if(SO.room&&!SO.room.go){ov.className='';ov.innerHTML=`<div class="card duel"><h2>一對一 <span>1 VS 1</span></h2><p>對手：<b>${esc(I.hostName)}</b></p><p class="dwait"><i></i>準備起跑…</p></div>`;ov.hidden=false}}
+async function declineInvite(){const I=SO.invite;if(!I)return;SO.invite=null;invRefresh();try{await FB.F.updateDoc(FB.F.doc(FB.db,'rooms',I.id),{state:'decline'})}catch(e){}}
+const frBadge=()=>Object.keys(SO.reqs).length+(SO.invite?1:0);
+function lobbyBadge(){const b=ov.querySelector('.frbtn i');if(b){const n=frBadge();b.hidden=!n;b.textContent=n}}
+function startDuel(){const R=SO.room,t=TRACKS.find(x=>x.id===R.track);if(t)curTrack=t;MM=null;const d=document.getElementById('dinv');if(d)d.remove();
+  let sl=R.start-SO.off;if(sl-Date.now()>9000||sl-Date.now()<-2500)sl=Date.now()+4000;
+  DU={rid:R.id,opp:R.opp,oppName:R.oppName,oppCar:R.oppCar||'',startLocal:sl,last:null,lastRx:0,sent:0,fin:null,oppFin:null,done:false,wt:0};
+  startRace('duel');WX={rain:0,cloud:.2,wet:0,base:.2,ev:[]};sub={text:'一對一・vs '+R.oppName+'・'+curTrack.zh,t:3.6};radio={t:7,text:'一對一！先跑完 1 圈的人獲勝。'};{const o=racers.find(r=>r.net),L=R.host?-2.6:2.6;player.lat=player.prevLat=L;px=L;if(o)o.lat=o.prevLat=-L}
+  const F=FB.F;SO.stUnsub=F.onSnapshot(F.doc(FB.db,'rooms',R.id,'st',R.opp),d=>{if(!d.exists()||!DU||DU.rid!==R.id)return;const x=d.data();DU.last=x;DU.lastRx=performance.now();
+    if(x.fin!=null&&DU.oppFin==null){DU.oppFin=x.fin;if(x.fin<0)toast(DU.oppName+' 離開了比賽');else if(S==='race')sub={text:DU.oppName+' 已完賽！',t:2.5};duelCheck()}},()=>{})}
+function duelField(){const others=racers.filter(r=>r!==player),opp=others.find(r=>r.f.b===DU.oppCar)||others[0];FST=racers.slice();for(const r of racers){r.net=false;if(r!==player&&r!==opp)r.o.g.visible=false}racers.length=0;racers.push(opp,player);opp.net=true;opp.dn=DU.oppName}
+function restoreField(){if(FST){for(const r of racers)r.net=false;racers.length=0;racers.push(...FST);FST=null}}
+function netStep(r,dt){const L=DU&&DU.last;if(!L)return;const age=clamp((srvNow()-(L.t||0))/1000,0,1.2),tp=L.p+L.v*age;r.v=L.v;r.p+=r.v*dt;const e=tp-r.p;if(Math.abs(e)>60)r.p=tp;else r.p+=e*Math.min(1,dt*2.5);r.lat+=((L.lat||0)-r.lat)*Math.min(1,dt*4)}
+function duelSend(dt){if(!DU||!FB)return;DU.sent-=dt;if(DU.sent>0)return;DU.sent=.4;const F=FB.F;F.setDoc(F.doc(FB.db,'rooms',DU.rid,'st',ACC.uid),{p:+player.p.toFixed(2),lat:+player.lat.toFixed(2),v:+player.v.toFixed(2),fin:DU.fin,t:srvNow()}).catch(()=>{});
+  if(S==='race'&&DU.lastRx&&DU.oppFin==null&&performance.now()-DU.lastRx>20000){DU.oppFin=-1;toast(DU.oppName+' 斷線了')}}
+function duelFinish(){DU.fin=+((Date.now()-DU.startLocal)/1000).toFixed(2);DU.sent=0;duelSend(0);duelCheck()}
+function duelCheck(){if(!DU||DU.fin==null||DU.done)return;
+  if(DU.oppFin==null){ov.className='';ov.innerHTML=`<div class="card duel"><h2>完賽！<br><span>${fmtL(DU.fin)}</span></h2><p class="dwait"><i></i>等待 ${esc(DU.oppName)} 完賽…</p><div class="btns"><button data-a="dquit" class="ghost">不等了，回大廳</button></div></div>`;ov.hidden=false;
+    clearTimeout(DU.wt);DU.wt=setTimeout(()=>{if(DU&&DU.oppFin==null){DU.oppFin=-1;duelCheck()}},90000);return}
+  DU.done=true;clearTimeout(DU.wt);const win=DU.oppFin<0||DU.fin<=DU.oppFin,gold=win?300:100;prof.gold+=gold;prof.duel=prof.duel||{w:0,l:0};if(win)prof.duel.w++;else prof.duel.l++;prof.races++;saveProf();try{sfx.jingle(win)}catch(e){}
+  const me=`<tr class="me"><td>${esc(prof.name)}</td><td>${fmtL(DU.fin)}</td></tr>`,op=`<tr><td>${esc(DU.oppName)}</td><td>${DU.oppFin<0?'未完賽':fmtL(DU.oppFin)}</td></tr>`;
+  ov.className='';ov.innerHTML=`<div class="card duel"><h2>${win?'勝利！':'落敗'}<br><span>vs ${esc(DU.oppName)}</span></h2><table class="res"><thead><tr><th>車手</th><th>成績</th></tr></thead><tbody>${win?me+op:op+me}</tbody></table><p class="rwd">獎金 <b>+${gold}</b> 金幣　一對一戰績 <b>${prof.duel.w}</b> 勝 <b>${prof.duel.l}</b> 敗</p><div class="btns"><button data-a="duel:${DU.opp}">再比一次</button><button data-a="title" class="ghost">回大廳</button></div></div>`;ov.hidden=false;
+  if(SO.stUnsub){try{SO.stUnsub()}catch(e){}SO.stUnsub=null}if(SO.roomUnsub){try{SO.roomUnsub()}catch(e){}SO.roomUnsub=null}SO.room=null;invRefresh()}
+function duelEnd(){if(!DU)return;if(DU.fin==null&&FB&&ACC.uid){DU.fin=-1;const F=FB.F;F.setDoc(F.doc(FB.db,'rooms',DU.rid,'st',ACC.uid),{p:+player.p.toFixed(2),lat:0,v:0,fin:-1,t:srvNow()}).catch(()=>{})}clearTimeout(DU.wt);closeRoom();DU=null}
+function socialAct(a){
+  if(a==='friends'){showFriends();return true}
+  if(a==='fsearch'){const i=document.getElementById('fin');searchName(i?i.value:'');return true}
+  if(a.startsWith('freq:')){sendReq(a.slice(5));return true}
+  if(a.startsWith('facc:')){acceptReq(a.slice(5));return true}
+  if(a.startsWith('fdec:')){declineReq(a.slice(5));return true}
+  if(a.startsWith('fdel:')){delFriend(a.slice(5));return true}
+  if(a.startsWith('duel:')){if(DU&&DU.done){const o=a.slice(5);DU=null;restoreField();sendInvite(o)}else sendInvite(a.slice(5));return true}
+  if(a==='dcancel'){cancelInvite();return true}
+  if(a==='dquit'){if(DU){DU.done=true;closeRoom()}showTitle();return true}
+  return false}
 let toastTm=0;function toast(m,ms=3800){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('on'),ms)}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let MM=null;const MMN={rank:'排位賽',quick:'快速賽・早晨',endu:'耐力賽',long:'長距離耐力賽'};
@@ -733,10 +852,10 @@ function mmTick(){if(!MM||S!=='lobby')return;const m=MM,nw=performance.now()/100
   if(!m.ok){const want=Math.min(12,1+Math.floor(11*Math.pow(Math.min(1,m.t/m.dur),.8)));if(want>m.n){m.n=want;sfx.tick(.05,1200+m.n*60);const D2=$('mmD');if(D2)D2.innerHTML=mmDots();const P=$('mmP');if(P)P.innerHTML=mmMsg()}
     const T2=$('mmT');if(T2)T2.textContent=fmtMM(m.t);if(m.n>=12&&m.t>=m.dur){m.ok=1;m.okT=m.t;sfx.jingle(true);showTitle()}}
   else{if(m.t>=m.okT+1.3){const md=m.mode;MM=null;startRace(md)}}}
-function showTitle(){if(!curTrack)curTrack=TRACKS.find(t=>t.id===prof.track)||TRACKS[0];setupRace('quick');S='lobby';WX={rain:0,cloud:.2,wet:0,base:.2,ev:[]};envCloud=-1;radio=null;sub=null;
+function showTitle(){duelEnd();if(!curTrack)curTrack=TRACKS.find(t=>t.id===prof.track)||TRACKS[0];setupRace('quick');S='lobby';WX={rain:0,cloud:.2,wet:0,base:.2,ev:[]};envCloud=-1;radio=null;sub=null;
   for(const r of racers)r.o.g.visible=r===player;player.p=-70;player.lat=0;player.v=0;s=modP(player.p);px=0;v=0;
   ov.className='lob';ov.innerHTML=`<div class="lobby"><button class="prof" data-a="name" title="個人資料" ${MM?'disabled':''}><span class="ava">${AVA}${accAva()}</span><span><b>${esc(prof.name)}</b>${accLine()}<span>積分 <span class="coins">${prof.pts}</span>・金幣 <span class="coins" style="color:#ffcf5a">${prof.gold}</span></span><span>出賽 ${prof.races} 場・${prof.best?'最佳第 '+prof.best+' 名':'尚無成績'}${prof.wins?'・冠軍 '+prof.wins+' 次':''}</span></span></button>
-  <div class="lname"><h2>極速<span class="nm">跑車旅</span></h2><p>${esc(bn(player.f)+' '+mn(player.f))} #${player.f.n}・${curTrack.zh}</p></div><button class="garbtn" data-a="garage" ${MM?'disabled':''}>${CARI}車庫</button><div class="stw${MM?' mmon':''}">${rankBtn()}${MM?'<button class="start wait" disabled>配對中</button>':'<button class="start" data-a="start">開始</button>'}</div>${MM?mmHTML():''}<button class="evbtn" data-a="events" ${MM?'disabled':''}>${EVI}活動中心${hubBadge()?`<i>${hubBadge()}</i>`:''}</button>${accLobby()}</div>`;ov.hidden=false}
+  <div class="lname"><h2>極速<span class="nm">跑車旅</span></h2><p>${esc(bn(player.f)+' '+mn(player.f))} #${player.f.n}・${curTrack.zh}</p></div><button class="garbtn" data-a="garage" ${MM?'disabled':''}>${CARI}車庫</button><div class="stw${MM?' mmon':''}">${rankBtn()}${MM?'<button class="start wait" disabled>配對中</button>':'<button class="start" data-a="start">開始</button>'}</div>${MM?mmHTML():''}<button class="evbtn" data-a="events" ${MM?'disabled':''}>${EVI}活動中心${hubBadge()?`<i>${hubBadge()}</i>`:''}</button><button class="frbtn" data-a="friends" ${MM?'disabled':''}>${FRI}好友<i ${frBadge()?'':'hidden'}>${frBadge()}</i></button>${accLobby()}</div>`;ov.hidden=false;invRefresh()}
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),today=()=>dstr(new Date()),yday=()=>dstr(new Date(Date.now()-864e5));
 const EVENTS=[
   {id:'d_sprint',tg:'每日',c:'d',t:'晨間衝刺',d:'快速賽拿到前 3 名',rw:200,ok:r=>r.kind==='quick'&&r.pos<=3},
@@ -942,7 +1061,7 @@ function hubAct(a){const[k,v]=a.split(':');
   else if(k==='daily'){if(canDaily()){const st=prof.login.last===yday()?prof.login.streak:0;prof.gold+=DAILY[st%7];prof.login={last:today(),streak:st+1};sfx.coin()}}
   else if(k==='buy'){const pr=SHOP[v][3];if(!prof.cars.includes(v)&&prof.gold>=pr){prof.gold-=pr;prof.cars.push(v);prof.car=v;applyCar();sfx.jingle(true)}}
   else if(k==='use'){if(prof.cars.includes(v)){prof.car=v;applyCar()}}
-  else if(k==='set'){if(v==='name'){const n=$('pname').value.trim();if(n)prof.name=n.slice(0,16)}else if(v==='q')$('q').click();else if(v==='snd')$('snd').click();
+  else if(k==='set'){if(v==='name'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);setTimeout(pubProfile,0)}}else if(v==='q')$('q').click();else if(v==='snd')$('snd').click();
     else if(v==='s-')prof.sens=Math.max(.6,Math.round((prof.sens-.1)*10)/10);else if(v==='s+')prof.sens=Math.min(1.5,Math.round((prof.sens+.1)*10)/10);
     else if(v==='reset'){if(!resetArm){resetArm=true;showEvents();return}resetArm=false;prof={name:'車手',races:0,best:0,wins:0,pts:0,gold:0,cars:['Mazda'],car:'Mazda',sens:1,login:{last:'',streak:0},ev:{},rp:0,up:{},paint:{},track:'lm'};applyCar()}}
   saveProf();showEvents()}
@@ -1650,7 +1769,7 @@ function useCircuit(D){curTrack=D;for(const k in CIRC)CIRC[k].g.visible=false;le
   else{useTrack(c.t);({KS,RL,VP,BLt,BRt,sectS,mapPts,mapT,iPit,lmRoad,lmRoadMat,wheelG,ferrisPts,stars,sunSpr,mtnG}=c);lmG=c.g;pitLights.length=0;pitLights.push(...c.pl);gantryM.length=0;gantryM.push(...c.gm)}
   lmG.visible=true;LMT=c.t}
 const morn=()=>rkind==='quick'||rkind==='rank'||S==='lobby';
-const RKN={quick:'快速賽',endu:'耐力賽',long:'長距離耐力賽',rank:'排位賽'};
+const RKN={duel:'一對一',quick:'快速賽',endu:'耐力賽',long:'長距離耐力賽',rank:'排位賽'};
 const TIERS=[['青銅',0,'#d39a6a'],['白銀',100,'#cfd8e4'],['黃金',220,'#ffcf5a'],['白金',360,'#7fe3d6'],['鑽石',520,'#8fb8ff'],['大師',700,'#ff7ad9'],['宗師',900,'#ff6b5e'],['王者',1150,'#b48cff'],['傳奇',1450,'#ffab45'],['神話',1800,'#4de6ff'],['極速之神',2200,'#ffe27a']];
 const tierI=rp=>{let k=0;TIERS.forEach((t,i)=>{if(rp>=t[1])k=i});return k};
 const RKP=[['#f6d2ae','#c98a55','#5e3519'],['#ffffff','#c4ccd6','#5d6570'],['#fff3b0','#f2c14a','#7a4e0c'],['#e6fffb','#7fe3d6','#226b66'],['#eef4ff','#8fb8ff','#26408a'],['#ffe6f7','#ff7ad9','#6a1659'],['#ffe0dc','#ff5d55','#6b0f16'],['#f1e6ff','#a77bff','#36176e'],['#fff1c9','#ff9a2e','#7a2a05'],['#e0fffb','#38e1ff','#0a4560'],['#ffffff','#ffd75e','#4a2266']];
@@ -1690,7 +1809,7 @@ function genName(used){const pk=a=>a[Math.floor(Math.random()*a.length)];for(let
 function rollNames(){const used=new Set([prof.name]);for(const r of racers)if(r!==player)r.dn=genName(used)}
 const dn=r=>r===player?(prof.name||'車手'):(r.dn||(r.dn=genName()));
 const RPD=[30,22,16,10,6,3,-2,-5,-8,-10,-12,-15],PRIZE=[500,300,200];
-function setupRace(kind){reset();rkind=kind;laps=curTrack.laps[kind];mode='race';useCircuit(curTrack);applyCar();
+function setupRace(kind){reset();rkind=kind;laps=kind==='duel'?1:curTrack.laps[kind];mode='race';useCircuit(curTrack);restoreField();applyCar();if(kind==='duel'&&DU)duelField();
   hwyG.visible=false;lmG.visible=true;for(const o of[fdCar,ekCar,ghost964])o.g.visible=false;for(const c of chasers)c.o.g.visible=false;for(const c of traffic){c.on=false;c.o.g.visible=false}for(const g of ghosts)setOpacity(g,0);
   rain.visible=false;proG.visible=false;glc.style.filter='';filt='';RU.wet.value=0;sun.visible=true;sun.castShadow=hiQ;scene.fog=new THREE.FogExp2(0xbad4ee,.0008);envHour=-99;renderer.toneMappingExposure=1;
   genWeather();spP.fill(-999);spL.fill(0);lapTimes=[];player.lapN=-1;player.lapT0=0;raceRainMax=0;raceDrift=0;
@@ -1710,9 +1829,9 @@ function showResults(){ov.className='';const rows=finishOrder.map((r,i)=>`<tr${r
   if(nd.length)ov.querySelector('.card').insertAdjacentHTML('beforeend',`<p class="evdone">活動達成：${nd.map(e=>e.t).join('、')}　回大廳到「活動中心」領取積分</p>`)}
 function raceUpdate(dt){shake=Math.max(0,shake-dt*1.2);if(sub){sub.t-=dt;if(sub.t<=0)sub=null}if(radio){radio.t-=dt;if(radio.t<=0)radio=null}updSparks(dt);hitCd-=dt;
   const fr=clamp(Math.max(...racers.map(r=>r.p))/(laps*TOTAL),0,1);weatherTick(dt,fr);if(S==='race')raceRainMax=Math.max(raceRainMax,WX.rain);
-  if(S==='grid'){cd+=dt;if(cd>=4.3){S='race';launchT=1.4;sub={text:'GO！',t:1.2};burst(.35,300,.3)}}
+  if(S==='grid'){cd=rkind==='duel'&&DU?Math.max(0,4.3-(DU.startLocal-Date.now())/1000):cd+dt;if(cd>=4.3){S='race';launchT=1.4;sub={text:'GO！',t:1.2};burst(.35,300,.3)}}
   else if(S==='race'||S==='results'){raceT+=dt;
-    for(const r of racers){if(r===player)continue;r.prevLat=r.lat;
+    for(const r of racers){if(r===player)continue;r.prevLat=r.lat;if(r.net){netStep(r,dt);continue}
       if(!r.want&&!r.pit&&laps*TOTAL-r.p>TOTAL*.6&&((r.tyre==='slick'&&WX.wet>.3+r.risk)||(r.tyre==='wet'&&WX.wet<.14-r.risk*.6&&WX.rain<.05)))r.want=true;
       if(pitStep(r,dt)){r.p+=r.v*dt;continue}
       const i=idxS(modP(r.p)),gr=grip(r.tyre),vmx=r.vmax*(r.tyre==='wet'?.94:1)*(1-.06*WX.wet);let tv=Math.min(vmx,VP[i]*r.skill*Math.sqrt(gr))*(1+.035*Math.sin(raceT*(r.fq||.1)+(r.ph||0))),tl=RL[i]*(r.lineK??.85)+r.bias+1.5*Math.sin(raceT*(r.lf||.06)+(r.ph||0)*1.7);
@@ -1735,11 +1854,12 @@ function raceUpdate(dt){shake=Math.max(0,shake-dt*1.2);if(sub){sub.t-=dt;if(sub.
     if(!pl.pit){if(Math.abs(pl.lat)>6.6&&pl.v>14){pl.v-=(Math.abs(pl.lat)>7.4?20:9)*dt;shake=Math.max(shake,.08)}
       if(pl.lat<-BL+1.2||pl.lat>BR-1.2){pl.lat=clamp(pl.lat,-BL+1.2,BR-1.2);if(pl.v>10){pl.v-=30*dt;shake=Math.max(shake,.2);spark(Math.sign(pl.lat));gb.scrape=.15;DMG.f=Math.min(1,DMG.f+dt*.05*(pl.v/40));DMG.r=Math.min(1,DMG.r+dt*.03*(pl.v/40))}}}
     pl.v=clamp(pl.v,0,car.sp.max);pl.p+=pl.v*dt;latV=lerp(latV,(pl.lat-ox)/Math.max(dt,1e-4),Math.min(1,dt*6));
-    for(const r of racers){if(r===pl)continue;const ds=r.p-pl.p,dl=r.lat-pl.lat;if(Math.abs(ds)<5.1&&Math.abs(dl)<2.05&&!(r.pit===2||pl.pit===2)){const push=(2.05-Math.abs(dl))/2*(dl>=0?1:-1);if(!r.pit)r.lat+=push;if(!pl.pit)pl.lat-=push;
+    for(const r of racers){if(r===pl||r.net)continue;const ds=r.p-pl.p,dl=r.lat-pl.lat;if(Math.abs(ds)<5.1&&Math.abs(dl)<2.05&&!(r.pit===2||pl.pit===2)){const push=(2.05-Math.abs(dl))/2*(dl>=0?1:-1);if(!r.pit)r.lat+=push;if(!pl.pit)pl.lat-=push;
       if(ds>0)pl.v=Math.min(pl.v,r.v*.97);else r.v=Math.min(r.v,pl.v*.97);if(hitCd<=0){hitCd=.4;shake=.25;sfx.clang(.8);const rv=Math.abs(pl.v-r.v)+6;if(rv>16&&S==='race'&&raceT>6)MP.yel=10;if(ds>0)DMG.f=Math.min(1,DMG.f+.012*rv);else DMG.r=Math.min(1,DMG.r+.012*rv);dmgMsg()}}}
     {const ln=Math.floor(pl.p/TOTAL);if(ln>pl.lapN){if(pl.lapN>=0&&S==='race')lapTimes.push(raceT-pl.lapT0);pl.lapN=ln;pl.lapT0=raceT}}
-    if(S==='race'&&pl.p>=laps*TOTAL){S='results';finishOrder=order();showResults()}
+    if(S==='race'&&pl.p>=laps*TOTAL){S='results';finishOrder=order();if(rkind==='duel'&&DU)duelFinish();else showResults()}
     const sn=sectName(modP(pl.p));if(sn!==lastSect){lastSect=sn;if(S==='race')sub={text:sn,t:2.2}}}
+  if(rkind==='duel'&&DU)duelSend(dt);
   s=modP(player.p);px=player.lat;v=player.v}
 const _sf=new THREE.Vector3(),_sc=new THREE.Vector3(),_lx=new THREE.Vector3(),_ly=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0);
 function raceSync(dt){const lead=Math.max(...racers.map(r=>r.p)),frac=clamp(lead/(laps*TOTAL),0,1),hour=S==='lobby'?10:morn()?7.5+2*frac:(16+24*frac)%24;setTOD(hour);
@@ -1818,7 +1938,7 @@ function raceOverlay(){secTick();trapDraw();if(MP.yel>0&&S==='race'){const fx=26
   hx.fillStyle='rgba(6,8,14,.72)';rr(W-226,14,212,92,10);hx.fill();
   txt('比賽時間',W-212,34,`500 12px ${FT}`,'#9aa3b5');txt(`${pad2(rh)}:${pad2(rh*60%60)}:${pad2(rh*3600%60)}`,W-24,36,`700 18px ${FN}`,'#fff','right');
   txt('當地時間',W-212,56,`500 12px ${FT}`,'#9aa3b5');txt(`${pad2(hour)}:${pad2(hour*60%60)}`,W-24,58,`700 18px ${FN}`,todDay<.5?'#9fc3ff':'#ffd8a6','right');
-  txt(`P${pos}`,W-212,96,`700 30px ${FN}`,'#ffa53a');txt('/ 12',W-150,96,`600 14px ${FN}`,'#9aa3b5');{hx.font=`500 12px ${FT}`;const mw=hx.measureText(lastSect).width,fs=mw>94?Math.max(10,12*94/mw):12;hx.font=`500 ${fs}px ${FT}`;hx.fillStyle='#e7eaf0';hx.textAlign='right';hx.fillText(lastSect,W-24,94,94)}
+  txt(`P${pos}`,W-212,96,`700 30px ${FN}`,'#ffa53a');txt('/ '+racers.length,W-150,96,`600 14px ${FN}`,'#9aa3b5');{hx.font=`500 12px ${FT}`;const mw=hx.measureText(lastSect).width,fs=mw>94?Math.max(10,12*94/mw):12;hx.font=`500 ${fs}px ${FT}`;hx.fillStyle='#e7eaf0';hx.textAlign='right';hx.fillText(lastSect,W-24,94,94)}
   /* weather + tyre */
   hx.fillStyle='rgba(6,8,14,.72)';rr(W-226,112,212,70,10);hx.fill();wIcon(W-206,131);txt(wLabel(),W-188,136,`600 13px ${FT}`,'#e7eaf0');
   const wl=WX.wet<.08?'乾燥':WX.wet<.3?'微濕':WX.wet<.7?'濕滑':'積水';txt('路面 '+wl,W-24,136,`500 12px ${FT}`,WX.wet>.3?'#6fb6ff':'#cfd5e0','right');
@@ -2152,7 +2272,7 @@ for(const b of document.querySelectorAll('#pad button[data-k]')){const k=b.datas
   J.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;J.setPointerCapture?.(id);J.classList.add('on');upd(e);adv()});
   J.addEventListener('pointermove',e=>{if(e.pointerId===id)upd(e)});
   for(const ev of['pointerup','pointercancel','lostpointercapture'])J.addEventListener(ev,e=>{if(e.pointerId===id)end()})}
-ov.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audioInit();const a=b.dataset.a;if(!a.startsWith('lot')&&!a.startsWith('vol'))sfx.tick(.035,1700);garOpen=false;if(a==='start')showPicker();else if(a==='garage')showGarage();else if(/^g(sel|up|paint):/.test(a))garAct(a);else if(a.startsWith('trk:')){curTrack=TRACKS.find(t=>t.id===a.slice(4));prof.track=curTrack.id;saveProf();showPicker()}else if(a.startsWith('go:')){rollNames();MM={mode:a.slice(3),t:0,dur:3.5+Math.random()*4,n:1,ok:0};showTitle()}else if(a==='mmcancel'){MM=null;showTitle()}else if(a==='events')showEvents();else if(/^(tab|claim|ex|daily|buy|use|set|lot|vol)\b/.test(a))hubAct(a);else if(a==='name')showProfile();else if(a==='glogin')gLogin();else if(a==='glogout')gLogout();else if(a==='rename')showRename();else if(a==='setname'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);saveProf()}showProfile()}else showTitle()});
+ov.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audioInit();const a=b.dataset.a;if(!a.startsWith('lot')&&!a.startsWith('vol'))sfx.tick(.035,1700);garOpen=false;if(socialAct(a))return;if(a==='start')showPicker();else if(a==='garage')showGarage();else if(/^g(sel|up|paint):/.test(a))garAct(a);else if(a.startsWith('trk:')){curTrack=TRACKS.find(t=>t.id===a.slice(4));prof.track=curTrack.id;saveProf();showPicker()}else if(a.startsWith('go:')){rollNames();MM={mode:a.slice(3),t:0,dur:3.5+Math.random()*4,n:1,ok:0};showTitle()}else if(a==='mmcancel'){MM=null;showTitle()}else if(a==='events')showEvents();else if(/^(tab|claim|ex|daily|buy|use|set|lot|vol)\b/.test(a))hubAct(a);else if(a==='name')showProfile();else if(a==='glogin')gLogin();else if(a==='glogout')gLogout();else if(a==='rename')showRename();else if(a==='setname'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);saveProf();pubProfile()}showProfile()}else showTitle()});
 $('pitBtn').addEventListener('click',()=>{if(mode==='race')togglePit()});$('tyreBtn').addEventListener('click',()=>{if(mode==='race')toggleTyre()});
 const snd=$('snd');snd.addEventListener('click',()=>{muted=!muted;snd.textContent=muted?'聲音：關':'聲音：開';setVol()});
 const _sp=new THREE.Vector3(),_cf=new THREE.Vector3();function raysSync(){const ok=QL>=1&&mode==='race'&&sun.visible;if(!ok){rays.enabled=false;return}
