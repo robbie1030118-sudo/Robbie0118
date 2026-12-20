@@ -2,7 +2,11 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="極速跑車旅">
 <title>極速跑車旅｜免費 3D 瀏覽器賽車遊戲</title>
 <meta name="description" content="免費、不用下載的 3D 瀏覽器賽車遊戲。開 Hypercar 原型賽車，在照真實地圖與地形重建的 Le Mans、紐柏林北環、加泰隆尼亞等賽道，與 11 位對手比排位賽與耐力賽。">
 <meta name="keywords" content="極速跑車旅,賽車遊戲,線上賽車,3D 賽車,瀏覽器遊戲,免費遊戲,耐力賽,Le Mans,紐柏林">
@@ -22,6 +26,8 @@
 <meta property="og:image:alt" content="極速跑車旅遊戲大廳：黑橘配色的 Hypercar 原型賽車停在看台前">
 <meta name="twitter:image" content="https://robbie1030118-sudo.github.io/Robbie0118/og.jpg">
 <meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "極速跑車旅", "alternateName": "Hypercar Racing Tour", "url": "https://robbie1030118-sudo.github.io/Robbie0118/", "image": "https://robbie1030118-sudo.github.io/Robbie0118/og.jpg", "description": "免費、不用下載的 3D 瀏覽器賽車遊戲。開 Hypercar 原型賽車，在照真實地圖與地形重建的 Le Mans、紐柏林北環、加泰隆尼亞等賽道，與 11 位對手比排位賽與耐力賽。", "genre": ["賽車", "耐力賽", "Racing"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -194,7 +200,25 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #pad div{display:flex;gap:10px}
 #pad button{min-width:72px;min-height:60px;background:#1a2030;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 #pad button[data-k=u]{background:var(--acc);color:#1a1006}
-@media (pointer:coarse){#pad{display:flex}}
+@media (pointer:coarse){#pad{display:flex;flex-wrap:wrap}}
+/* tablet / phone race view: full-screen picture, joystick bottom-left, round gas and brake bottom-right */
+body.imm{overflow:hidden;height:100dvh;overscroll-behavior:none}body.imm header,body.imm .about{display:none}
+body.imm main{position:fixed;inset:0;max-width:none;margin:0;padding:0;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center}
+body.imm #stage{width:min(100vw,calc(100dvh*16/9));border-radius:0;box-shadow:none;flex:none;touch-action:none}
+body.imm #pad{display:block;position:fixed;inset:0;margin:0;padding:0;pointer-events:none;z-index:20}
+#joy{display:none;position:relative;flex:none;aspect-ratio:1;height:100%;max-height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.04) 0 40%,rgba(255,255,255,.1) 41% 42%,rgba(20,26,40,.42) 43%);border:2px solid rgba(255,255,255,.28);touch-action:none;user-select:none;-webkit-user-select:none}
+#joy::before,#joy::after{content:'';position:absolute;left:50%;width:0;height:0;border:9px solid transparent;transform:translateX(-50%);opacity:.55}#joy::before{top:7px;border-bottom:12px solid #ffa53a;border-top:0}#joy::after{bottom:7px;border-top:12px solid #ff8a80;border-bottom:0}
+#joy i{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a5470,#1c2232 70%);border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .12s}
+#joy.on i{transition:none;border-color:#8fd0ff}#joy.up i{border-color:#ffa53a;box-shadow:0 0 0 4px rgba(255,165,58,.35),0 6px 16px rgba(0,0,0,.5)}#joy.dn i{border-color:#ff8a80;box-shadow:0 0 0 4px rgba(255,138,128,.35),0 6px 16px rgba(0,0,0,.5)}
+body.imm #joy{display:block;position:fixed;left:max(26px,calc(env(safe-area-inset-left) + 16px));bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));height:auto;width:clamp(130px,min(24vw,34dvh),200px);max-height:none;pointer-events:auto}
+body.imm #pad>div:nth-child(1) button{display:none}
+body.imm #pad button{pointer-events:auto;position:fixed;min-width:0;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.3);color:#fff;font:800 17px "Noto Sans TC",sans-serif;letter-spacing:.06em;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .06s}
+body.imm #pad button:active{transform:scale(.93)}
+body.imm #pad [data-k=hb]{display:none}
+body.imm #pad [data-k=u]{right:max(28px,calc(env(safe-area-inset-right) + 18px));bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px));width:clamp(96px,min(15vw,24dvh),140px);aspect-ratio:1;height:auto;background:radial-gradient(circle at 38% 30%,rgba(255,200,120,.95),rgba(255,140,30,.9) 60%,rgba(200,90,10,.9));color:#2a1402;font-size:20px}
+body.imm #pad [data-k=d]{right:calc(max(28px,calc(env(safe-area-inset-right) + 18px)) + clamp(96px,min(15vw,24dvh),140px) + 14px);bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));width:clamp(70px,min(10.5vw,17dvh),100px);aspect-ratio:1;height:auto;background:radial-gradient(circle at 38% 30%,rgba(255,140,140,.9),rgba(200,40,50,.88) 62%,rgba(130,20,30,.9))}
+body.imm #pad>div:nth-child(3){position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
+body.imm #pad>div:nth-child(3) button{position:static;pointer-events:auto;border-radius:999px;height:34px;padding:0 13px;font:700 12.5px "Noto Sans TC",sans-serif;letter-spacing:0;background:rgba(14,18,28,.55);border-color:rgba(255,255,255,.22)}
 section{margin:34px 0}
 h3{font:700 22px/1.2 "Chakra Petch","Noto Sans TC",sans-serif;margin:0 0 12px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
@@ -217,7 +241,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
     <h1>極速<span>跑車旅</span></h1>
     <p>3D 可玩原型：Hypercar 耐力賽・排位賽</p>
   </div>
-  <div class="tools"><button id="q" type="button">畫質：高</button><button id="snd" type="button">聲音：開</button></div>
+  <div class="tools"><button id="fsb" type="button" hidden>全螢幕</button><button id="q" type="button">畫質：高</button><button id="snd" type="button">聲音：開</button></div>
 </header>
 <main>
   <div id="stage" tabindex="-1">
@@ -226,9 +250,9 @@ footer{max-width:1100px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
     <div id="ov"><div class="card"><h2>極速<span class="nm">跑車旅</span></h2><p id="load">正在載入 3D 引擎……</p></div></div>
   </div>
   <div id="pad">
-    <div><button data-k="l" aria-label="向左">◀</button><button data-k="r" aria-label="向右">▶</button></div>
-    <div><button data-k="d">煞車</button><button data-k="u">油門</button></div>
-    <div><button id="pitBtn" type="button">進站 P</button><button id="tyreBtn" type="button">輪胎 T</button><button id="camBtn" type="button">視角 C</button><button id="flashBtn" type="button">閃燈 L</button><button data-k="hb">甩尾</button></div>
+    <div><div id="joy" role="application" aria-label="方向搖桿：左右滑轉向，往前推加速，往後拉煞車"><i></i></div><button data-k="l" aria-label="向左">◀</button><button data-k="r" aria-label="向右">▶</button></div>
+    <div><button data-k="hb">甩尾</button><button data-k="d">煞車</button><button data-k="u">油門</button></div>
+    <div><button id="pitBtn" type="button">進站 P</button><button id="tyreBtn" type="button">輪胎 T</button><button id="camBtn" type="button">視角 C</button><button id="flashBtn" type="button">閃燈 L</button></div>
   </div>
 
 </main>
@@ -268,7 +292,7 @@ const FT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',FN='"Cha
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:glc,antialias:true,powerPreference:'high-performance'})}
 catch(e){$('load').textContent='這個瀏覽器無法啟動 WebGL，3D 畫面沒辦法顯示。';throw e}
-let QL=2;try{const q=+(localStorage.getItem('nightline.q')??JSON.parse(localStorage.getItem('nightline.prof')||'{}').q);if(q===0||q===1||q===2)QL=q}catch(e){}let hiQ=QL>=1;const QN=['中','高','極致'];
+let QL=2,qSaved=false;try{const q=+(localStorage.getItem('nightline.q')??JSON.parse(localStorage.getItem('nightline.prof')||'{}').q);if(q===0||q===1||q===2){QL=q;qSaved=true}}catch(e){}let RS=1;let hiQ=QL>=1;const QN=['中','高','極致'];
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;const EXPK=1.0;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(60,16/9,.1,3200);
@@ -295,7 +319,7 @@ const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},uTime:{value:0},uSpe
     col/=6.;{float l=dot(col,vec3(.2126,.7152,.0722));col=mix(vec3(l),col,1.08);col=mix(col,col*col*(3.-2.*col),.15);col+=vec3(.012,.004,-.012)*smoothstep(.45,1.,l)+vec3(-.006,.0,.012)*(1.-smoothstep(0.,.35,l));}col*=1.-smoothstep(.42,.95,d)*.6;col+=(h(vUv*vec2(1733.,977.)+fract(uTime))-.5)*.03*uOn;gl_FragColor=vec4(col,1.);}`});
 composer.addPass(grade);
 let refl=null;
-function resize(){const w=stage.clientWidth,h=Math.round(w*9/16);if(refl){const pr=renderer.getPixelRatio();refl.getRenderTarget().setSize(Math.round(w*pr*.5),Math.round(h*pr*.5))}renderer.setPixelRatio(Math.min(devicePixelRatio,QL===2?2:QL===1?1.5:1));renderer.setSize(w,h,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);if(typeof gtao!=='undefined'){const pr=renderer.getPixelRatio();gtao.setSize(Math.round(w*pr*.6),Math.round(h*pr*.6))}}
+function resize(){const w=stage.clientWidth,h=Math.round(w*9/16);if(refl){const pr=renderer.getPixelRatio();refl.getRenderTarget().setSize(Math.round(w*pr*.5),Math.round(h*pr*.5))}renderer.setPixelRatio(Math.min(devicePixelRatio,QL===2?2:QL===1?1.5:1)*(QL===0?RS:1));renderer.setSize(w,h,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);if(typeof gtao!=='undefined'){const pr=renderer.getPixelRatio();gtao.setSize(Math.round(w*pr*.6),Math.round(h*pr*.6))}}
 const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 /* ---------- textures ---------- */
@@ -589,7 +613,7 @@ function emitSmoke(o,n){const a=o.g.rotation.y,fx=Math.sin(a),fz=Math.cos(a),rx=
     smV[j]=(rnd()-.5)*2.2;smV[j+1]=.4+rnd()*1.1;smV[j+2]=(rnd()-.5)*2.2;smL[i]=1.1+rnd()*.9}}
 function updSmoke(dt){for(let i=0;i<SMN;i++){const j=i*3;if(smL[i]<=0){smP[j+1]=-999;continue}smL[i]-=dt;smP[j]+=smV[j]*dt;smP[j+1]+=smV[j+1]*dt;smP[j+2]+=smV[j+2]*dt;const d=Math.pow(.5,dt);smV[j]*=d;smV[j+2]*=d}smGeo.attributes.position.needsUpdate=true}
 /* drift: space + direction */
-function driftCtl(dt,vel){const dir=(keys.r?1:0)-(keys.l?1:0),on=keys.hb&&dir!==0&&vel>14;
+function driftCtl(dt,vel){const ax0=stx(),dir=Math.abs(ax0)>.25?Math.sign(ax0):0,on=keys.hb&&dir!==0&&vel>14;
   driftA=lerp(driftA,on?dir*.5:0,Math.min(1,dt*(on?3.2:2.2)));driftM=Math.min(1,Math.abs(driftA)/.5);
   if(driftM>.25){driftPts+=vel*driftM*dt*4;driftShow=1.6}else if(driftShow>0){driftShow-=dt;if(driftShow<=0){raceDrift=Math.max(raceDrift,driftPts);driftPts=0}}
   return driftM}
@@ -639,7 +663,7 @@ function loadProf(key){const o=JSON.parse(PROF0);try{Object.assign(o,JSON.parse(
 let prof=loadProf(profKey());
 if(prof.vol)Object.assign(vol,prof.vol);
 let cloudTm=0;
-const saveProf=()=>{if(ACC.st==='sync')return;prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
+const saveProf=()=>{if(ACC.st==='sync')return;if(!prof._ns)prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
 function cloudSave(now){if(ACC.st!=='in'||!FB)return Promise.resolve();clearTimeout(cloudTm);const go=()=>{const uid=ACC.uid,F=FB.F,n=ACC.sv;if(!uid)return Promise.resolve();
     return F.setDoc(F.doc(FB.db,'players',uid),{data:JSON.stringify(prof),name:String(prof.name).slice(0,24),rp:prof.rp|0,t:prof._t||Date.now(),ts:F.serverTimestamp()}).then(()=>{ACC.syncT=Date.now();ACC.off=0;if(ACC.sv===n)ACC.dirty=0;accRefresh()}).catch(e=>{ACC.off=1;accRefresh()})};
   if(now)return go();cloudTm=setTimeout(go,2500);return Promise.resolve()}
@@ -654,20 +678,27 @@ function useAccount(uid){ACC.uid=uid;if(uid)LS.set('nightline.uid',uid);else{LS.
 async function onAuth(u){
   if(!u){ACC.user=null;ACC.st='guest';if(ACC.uid)useAccount('');accRefresh();return}
   ACC.user={name:u.displayName||'',mail:u.email||'',photo:u.photoURL||''};LS.set('nightline.user',JSON.stringify({name:ACC.user.name,photo:ACC.user.photo}));
-  const key='nightline.acct.'+u.uid,raw=LS.get(key),hadLocal=raw!=null;let localT=0;try{localT=JSON.parse(raw||'{}')._t||0}catch(e){}
   ACC.st='sync';if(ACC.uid!==u.uid)useAccount(u.uid);accRefresh();
-  try{const F=FB.F,snap=await F.getDoc(F.doc(FB.db,'players',u.uid));
+  await cloudSync(true)}
+/* read the cloud save and reconcile it with this device; retried every 30 s while the cloud cannot be reached */
+let syncRetry=0;
+async function cloudSync(first){const uid=ACC.uid;if(!uid||!FB||!ACC.user)return;const key='nightline.acct.'+uid,raw=LS.get(key),hadLocal=raw!=null;let lo={};try{lo=JSON.parse(raw||'{}')}catch(e){}const localT=lo._ns?0:(lo._t||0);
+  try{const F=FB.F,snap=await F.getDoc(F.doc(FB.db,'players',uid));if(ACC.uid!==uid)return;
     const cloud=snap.exists()?JSON.parse(snap.data().data||'{}'):null;
-    ACC.st='in';
+    ACC.st='in';const wasOff=ACC.off;ACC.off=0;clearTimeout(syncRetry);
     if(cloud&&(!hadLocal||(cloud._t||0)>=localT)){setProf(cloud);LS.set(key,JSON.stringify(prof));ACC.syncT=Date.now()}
     else if(!cloud&&!hadLocal){const g=loadProf(GUEST);let moved=false;if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST);moved=true}
-      if((!prof.name||prof.name==='車手')&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
-      toast(moved?'已把這台裝置的進度存進你的 Google 帳號':'歡迎！你的進度會自動存在雲端')}
-    else await cloudSave(1);
-  }catch(e){
-    if(!hadLocal){const c=e&&e.code||'';toast((c==='permission-denied'?'雲端存檔的規則還沒設定好':c==='not-found'?'雲端存檔的資料庫還沒建立':'暫時連不上雲端存檔')+'，先用遊客模式，進度不會不見',7000);
-      try{await FB.U.signOut(FB.auth)}catch(e2){ACC.st='guest';useAccount('')}accRefresh();return}
-    ACC.st='in';ACC.off=1}
+      if((!prof.name||prof.name==='車手')&&ACC.user&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
+      toast(moved?'已把這台裝置的進度存進你的 Google 帳號':'登入成功！你的進度會自動存在雲端')}
+    else{if(prof._ns){delete prof._ns;prof._t=Date.now()}saveProf();await cloudSave(1);if(wasOff)toast('雲端存檔已連上，進度同步完成')}
+  }catch(e){if(ACC.uid!==uid)return;const c=e&&e.code||'';
+    if(!hadLocal){/* first sign-in on this device and the cloud is not ready: stay signed in, keep playing locally */
+      const g=loadProf(GUEST);if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST)}prof._ns=1;prof._t=0;
+      if((!prof.name||prof.name==='車手')&&ACC.user&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);
+      ACC.st='in';ACC.off=1;saveProf();profChanged();
+      toast('登入成功！但雲端存檔'+(c==='permission-denied'?'的規則還沒設定好':c==='not-found'?'的資料庫還沒建立':'暫時連不上')+'，進度先存在這台裝置，之後會自動同步',8000)}
+    else{ACC.st='in';ACC.off=1}
+    clearTimeout(syncRetry);syncRetry=setTimeout(()=>cloudSync(false),30000)}
   accRefresh()}
 function authMsg(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
   if(c==='nocfg')return 'Google 登入還在設定中，很快就會開放';
@@ -675,7 +706,7 @@ function authMsg(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c=
   if(c==='auth/unauthorized-domain'||!FB)return '這個頁面不能登入，請到網站版登入：'+SITE.replace('https://','');
   return '登入失敗（'+(c||e.message||'未知錯誤')+'）'}
 async function gLogin(){if(ACC.st==='wait')return;ACC.st='wait';accRefresh();
-  try{const F=await fbLoad();await F.U.signInWithPopup(F.auth,new F.U.GoogleAuthProvider())}
+  try{const F=FB||await fbLoad();await F.U.signInWithPopup(F.auth,new F.U.GoogleAuthProvider())}
   catch(e){const c=e&&e.code||'';if(FB&&(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')){try{await FB.U.signInWithRedirect(FB.auth,new FB.U.GoogleAuthProvider());return}catch(e2){e=e2}}
     if(ACC.st==='wait')ACC.st=ACC.user?'in':'guest';const m=authMsg(e);if(m)toast(m,6500);accRefresh()}}
 async function gLogout(){if(!FB)return;try{await cloudSave(1)}catch(e){}try{await FB.U.signOut(FB.auth)}catch(e){toast('登出失敗，請再試一次')}}
@@ -1692,7 +1723,7 @@ function raceUpdate(dt){shake=Math.max(0,shake-dt*1.2);if(sub){sub.t-=dt;if(sub.
     const pl=player,s0=modP(pl.p),a=at(s0),k=a.k,sp=pl.v/car.sp.max,ox=pl.lat;pl.prevLat=pl.lat;
     const auto=S==='race'&&pitStep(pl,dt);
     if(auto){steer=lerp(steer,0,Math.min(1,dt*5));driftCtl(dt,0)}
-    else if(S==='race'){const gr=grip(pl.tyre),hd=(pl.hand||1),rate=(6.5+3*sp)*hd*prof.sens;if(keys.l)pl.lat-=rate*dt;if(keys.r)pl.lat+=rate*dt;steer=lerp(steer,(keys.r?1:0)-(keys.l?1:0),Math.min(1,dt*7));
+    else if(S==='race'){const gr=grip(pl.tyre),hd=(pl.hand||1),rate=(6.5+3*sp)*hd*prof.sens;{const sx=stx();pl.lat+=rate*dt*sx;steer=lerp(steer,sx,Math.min(1,dt*7))}
       const dm=driftCtl(dt,pl.v),dd=Math.sign(driftA);if(dm>.2){pl.lat+=dd*dm*3.2*dt;pl.v-=dm*(1.5+pl.v*.03)*dt;if(WX.wet<.35&&pl.o.g.position.distanceToSquared(cam.position)<900)emitSmoke(pl.o,2)}
       const la=k*pl.v*pl.v,lim=12.5*gr*1.3*(1+.5*dm)*hd;pl.lat-=la*.35/gr*(1-.55*dm)*dt;plSlip=clamp(Math.abs(la)/lim-.78,0,1)*2.6+(keys.d&&pl.v>45?.22:0)+(launchT>0&&keys.u?launchT*.55:0);launchT-=dt;
       if(Math.abs(la)>lim){pl.lat-=Math.sign(k)*(Math.abs(la)-lim)*.3*dt;shake=Math.max(shake,.07);if(!pl.slideMsg&&gr<.8){pl.slideMsg=1;radio={t:3,text:'輪胎抓不住地面！乾胎在濕地很危險，放慢或進站。'}}}
@@ -1798,7 +1829,7 @@ function raceOverlay(){secTick();trapDraw();if(MP.yel>0&&S==='race'){const fx=26
   if(S==='race'||S==='results'){const cur=player.lapN>=0&&S==='race'?raceT-player.lapT0:null,sb=lapTimes.length?Math.min(...lapTimes):null,rec=(prof.bestLap||{})[curTrack.id];hx.fillStyle='rgba(6,8,14,.72)';rr(W-226,188,212,46,10);hx.fill();
     txt('本圈',W-212,207,`500 11px ${FT}`,'#9aa3b5');txt(fmtL(cur),W-212,226,`700 15px ${FN}`,'#fff');txt(rec?'紀錄':'最佳',W-110,207,`500 11px ${FT}`,'#9aa3b5');txt(fmtL(rec!=null&&(sb==null||rec<sb)?rec:sb),W-110,226,`700 15px ${FN}`,'#ffcf5a')}
   /* minimap */
-  if(mapT){const ox=14,oy=H-184;hx.fillStyle='rgba(6,8,14,.66)';rr(ox,oy,170,170,12);hx.fill();const P=(e,n)=>[ox+mapT.ox+(e-mapT.mnE)*mapT.sc,oy+mapT.oy+(mapT.mxN-n)*mapT.sc];
+  if(mapT&&!immOn){const ox=14,oy=H-184;hx.fillStyle='rgba(6,8,14,.66)';rr(ox,oy,170,170,12);hx.fill();const P=(e,n)=>[ox+mapT.ox+(e-mapT.mnE)*mapT.sc,oy+mapT.oy+(mapT.mxN-n)*mapT.sc];
     hx.strokeStyle='rgba(255,255,255,.75)';hx.lineWidth=2.5;hx.lineJoin='round';hx.beginPath();mapPts.forEach(([e,n],k)=>{const[x,y]=P(e,n);k?hx.lineTo(x,y):hx.moveTo(x,y)});hx.closePath();hx.stroke();
     const[sx,sy]=P(-TX[0],TZ[0]);hx.fillStyle='#fff';hx.fillRect(sx-4,sy-1,8,3);
     for(const r of ord.slice().reverse()){const sv=modP(r.p),w=wpos(sv,0,0,tmp),[x,y]=P(-w.x,w.z),me=r===player;hx.fillStyle=me?'#ffa53a':'#'+new THREE.Color(r.f.col).getHexString();hx.beginPath();hx.arc(x,y,me?5:3.2,0,6.3);hx.fill();if(me){hx.strokeStyle='#fff';hx.lineWidth=1.5;hx.stroke()}}}
@@ -2080,12 +2111,24 @@ function audioTick(){if(!ac)return;const now=ac.currentTime,dt=Math.min(.1,now-l
 
 /* ---------- loop / input ---------- */
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;mmTick(dt);if(mode==='race'){raceUpdate(dt);raceSync(dt)}else{update(dt);sync(dt)}gearTick(dt);
+const COARSE=matchMedia('(pointer:coarse)');let immOn=false;
+function immTick(){const w=COARSE.matches&&mode==='race'&&ov.hidden;if(w!==immOn){immOn=w;document.body.classList.toggle('imm',w);if(w){scrollTo(0,0);requestAnimationFrame(layPad)}else for(const e of padEls())e.style.cssText=''}}
+const padEls=()=>[$('joy'),document.querySelector('#pad [data-k=u]'),document.querySelector('#pad [data-k=d]'),$('pad').children[2]];
+/* speedometer: centre (842,428), outer radius 100 in the 960x540 HUD; gas and brake sit just left of it, joystick where the minimap was */
+function layPad(){if(!immOn)return;const r=stage.getBoundingClientRect(),k=r.width/960,vw=innerWidth,vh=innerHeight,[J,g,b,U]=padEls(),cl=(x,a,z)=>Math.max(a,Math.min(z,x));
+  const spL=r.left+742*k,spCy=r.top+428*k,spB=r.top+528*k,gs=Math.round(cl(104*k,84,140)),bs=Math.round(gs*.74),js=Math.round(cl(176*k,118,210));
+  const put=(e,x,y,w)=>{e.style.cssText=`left:${Math.round(cl(x,4,vw-w-4))}px;top:${Math.round(cl(y,4,vh-w-4))}px;width:${w}px;height:${w}px;right:auto;bottom:auto`};
+  put(g,spL-10-gs,spCy-gs/2+4,gs);put(b,spL-10-gs-12-bs,spCy-bs/2+gs*.36,bs);put(J,r.left+14*k,spB-js,js);
+  U.style.cssText=`top:${Math.round(r.top+8*k)}px`}
+addEventListener('resize',()=>requestAnimationFrame(layPad));
+{const fsb=document.getElementById('fsb'),de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen;if(fsb&&req&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&COARSE.matches){fsb.hidden=false;fsb.onclick=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;try{if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=req.call(de);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}}}
+function loop(now){immTick();const raw=Math.max(0,(now-last)/1000),dt=Math.min(.05,raw),fr=Math.min(.15,raw),ns=Math.max(1,Math.ceil(fr/.05-1e-6));last=now;T+=dt;mmTick(dt);if(mode==='race'){for(let i=0;i<ns;i++)raceUpdate(fr/ns);raceSync(dt)}else{update(dt);sync(dt)}gearTick(dt);
   grade.uniforms.uTime.value=T;grade.uniforms.uSpeed.value=S==='drive'||S==='race'?v/car.sp.max:0;grade.uniforms.uOn.value=hiQ?1:0;
   if(RU.wet.value>0){refl.position.set(cam.position.x,mode==='race'&&player?player.o.g.position.y:0,cam.position.z);refl.updateMatrixWorld();roadMesh.visible=paintMesh.visible=spray.visible=false;if(lmRoad)lmRoad.visible=false;
     refl.onBeforeRender(renderer,scene,cam);refl.visible=false;roadMesh.visible=paintMesh.visible=spray.visible=true;if(lmRoad)lmRoad.visible=true;
     RU.rMat.value.copy(refl.material.uniforms.textureMatrix.value).multiply(invMW.copy(refl.matrixWorld).invert())}
-  skyM.position.copy(cam.position);if(mtnG&&mode==='race')mtnG.position.set(cam.position.x,TERR?TERR.low:0,cam.position.z);fpsWatch(dt);raysSync();{const e0=renderer.toneMappingExposure;renderer.toneMappingExposure=e0*EXPK;composer.render();renderer.toneMappingExposure=e0}overlay();audioTick();requestAnimationFrame(loop)}
+  skyM.position.copy(cam.position);if(mtnG&&mode==='race')mtnG.position.set(cam.position.x,TERR?TERR.low:0,cam.position.z);fpsWatch(Math.min(.25,raw));raysSync();{const e0=renderer.toneMappingExposure;renderer.toneMappingExposure=e0*EXPK;composer.render();renderer.toneMappingExposure=e0}overlay();audioTick();requestAnimationFrame(loop)}
+const stx=()=>keys.ax!=null?keys.ax:(keys.r?1:0)-(keys.l?1:0);
 const KM={' ':'hb',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
 addEventListener('keydown',e=>{const inBtn=e.target.closest&&e.target.closest('button'),play=['intro','drive','cut','crash','grid','race'].includes(S),lock=play||['fade','chapter','end','results'].includes(S);
   const k=KM[e.key];if(k&&play&&!inBtn){keys[k]=true;e.preventDefault()}
@@ -2097,9 +2140,18 @@ $('camBtn')?.addEventListener('pointerdown',e=>{e.preventDefault();if(S==='race'
 addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=false});
 addEventListener('blur',()=>{keys={}});
 hc.addEventListener('pointerdown',()=>adv());
-for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;
-  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);keys[k]=true;adv()});
-  for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{keys[k]=false})}
+const TB={},JY={};
+for(const b of document.querySelectorAll('#pad button[data-k]')){const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);TB[k]=true;keys[k]=true;adv()});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{TB[k]=false;keys[k]=!!JY[k]})}
+{const J=$('joy'),kn=J.querySelector('i');let id=null;
+  const upd=e=>{const r=J.getBoundingClientRect(),R=r.width/2,dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R),d=Math.hypot(dx,dy),m=Math.min(1,d/(R*.78)),ux=d?dx/d:0,uy=d?dy/d:0,x=ux*m,y=uy*m;
+    kn.style.transform=`translate(${(x*R*.62).toFixed(1)}px,${(y*R*.62).toFixed(1)}px)`;const dz=.1,a=Math.abs(x);keys.ax=a<dz?0:Math.sign(x)*Math.pow((a-dz)/(1-dz),1.3);
+    JY.u=y<-.38;JY.d=y>.45;keys.u=!!(TB.u||JY.u);keys.d=!!(TB.d||JY.d);J.classList.toggle('up',JY.u);J.classList.toggle('dn',JY.d)};
+  const end=()=>{id=null;kn.style.transform='';keys.ax=null;JY.u=JY.d=false;keys.u=!!TB.u;keys.d=!!TB.d;J.classList.remove('on','up','dn')};
+  J.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;J.setPointerCapture?.(id);J.classList.add('on');upd(e);adv()});
+  J.addEventListener('pointermove',e=>{if(e.pointerId===id)upd(e)});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])J.addEventListener(ev,e=>{if(e.pointerId===id)end()})}
 ov.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audioInit();const a=b.dataset.a;if(!a.startsWith('lot')&&!a.startsWith('vol'))sfx.tick(.035,1700);garOpen=false;if(a==='start')showPicker();else if(a==='garage')showGarage();else if(/^g(sel|up|paint):/.test(a))garAct(a);else if(a.startsWith('trk:')){curTrack=TRACKS.find(t=>t.id===a.slice(4));prof.track=curTrack.id;saveProf();showPicker()}else if(a.startsWith('go:')){rollNames();MM={mode:a.slice(3),t:0,dur:3.5+Math.random()*4,n:1,ok:0};showTitle()}else if(a==='mmcancel'){MM=null;showTitle()}else if(a==='events')showEvents();else if(/^(tab|claim|ex|daily|buy|use|set|lot|vol)\b/.test(a))hubAct(a);else if(a==='name')showProfile();else if(a==='glogin')gLogin();else if(a==='glogout')gLogout();else if(a==='rename')showRename();else if(a==='setname'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);saveProf()}showProfile()}else showTitle()});
 $('pitBtn').addEventListener('click',()=>{if(mode==='race')togglePit()});$('tyreBtn').addEventListener('click',()=>{if(mode==='race')toggleTyre()});
 const snd=$('snd');snd.addEventListener('click',()=>{muted=!muted;snd.textContent=muted?'聲音：關':'聲音：開';setVol()});
@@ -2110,8 +2162,8 @@ const _sp=new THREE.Vector3(),_cf=new THREE.Vector3();function raysSync(){const 
 function setQL(n,auto){QL=n;hiQ=QL>=1;qb.textContent='畫質：'+QN[QL];bloom.enabled=hiQ;gtao.enabled=QL===2;const hs=QL===2?48:40;Object.assign(sun.shadow.camera,{left:-hs,right:hs,top:hs,bottom:-hs});sun.shadow.camera.updateProjectionMatrix();const ms=QL===2?4096:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
   resize();RU.wet.value=hiQ&&mode!=='race'?(mode==='pro'?1:.12):0;sun.castShadow=hiQ;if(!auto){FPSM.manual=1;try{prof.q=QL;saveProf()}catch(e){}}}
 const qb=$('q');qb.textContent='畫質：'+QN[QL];bloom.enabled=hiQ;qb.addEventListener('click',()=>setQL((QL+2)%3));
-const FPSM={t:0,n:0,manual:0,done:0};function fpsWatch(dt){if(FPSM.manual||FPSM.done>=2||mode!=='race'||S!=='race'){FPSM.t=0;FPSM.n=0;return}FPSM.t+=dt;FPSM.n++;if(FPSM.t>=4){const f=FPSM.n/FPSM.t;FPSM.t=0;FPSM.n=0;
-  if(QL===2&&f<32){setQL(1,true);FPSM.done++;sub={text:'畫面自動調整為「高」，以維持流暢',t:2.5}}else if(QL===1&&f<24){setQL(0,true);FPSM.done=2;sub={text:'畫面自動調整為「中」，以維持流暢',t:2.5}}else FPSM.done=Math.max(FPSM.done,0)}}
+const FPSM={t:0,n:0,manual:0,done:0};function fpsWatch(dt){if(FPSM.manual||FPSM.done>=4||mode!=='race'||S!=='race'){FPSM.t=0;FPSM.n=0;return}FPSM.t+=dt;FPSM.n++;if(FPSM.t>=4){const f=FPSM.n/FPSM.t;FPSM.t=0;FPSM.n=0;
+  if(QL===2&&f<32){setQL(1,true);FPSM.done++;sub={text:'畫面自動調整為「高」，以維持流暢',t:2.5}}else if(QL===1&&f<24){setQL(0,true);FPSM.done=2;sub={text:'畫面自動調整為「中」，以維持流暢',t:2.5}}else if(QL===0&&f<26&&RS>.56){RS=Math.max(.5,RS-.15);resize();FPSM.done++;sub={text:'畫面自動降低解析度，以維持流暢',t:2.5}}else FPSM.done=Math.max(FPSM.done,0)}}
 
 window.claude?.hot?.snapshot?.(()=>({frag:saved.frag}));
 function boot(d){saved.frag=!!(d&&d.frag);showTitle();requestAnimationFrame(loop)}
