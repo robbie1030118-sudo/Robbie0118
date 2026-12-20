@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robbie1030118-sudo.github.io/Robbie0118/sitemap.xml
