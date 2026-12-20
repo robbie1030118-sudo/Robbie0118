@@ -629,7 +629,7 @@ const PROF0=JSON.stringify({name:'車手',races:0,best:0,wins:0,pts:null,gold:0,
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const GUEST='nightline.prof',SITE='https://robbie1030118-sudo.github.io/Robbie0118/';
 /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FB_CFG=null;
+const FB_CFG={apiKey:"AIzaSyBJV4uZ8PQyg1PQOIbhA_9Lrk4UlmOvzaA",authDomain:"speed-supercar-tour.firebaseapp.com",projectId:"speed-supercar-tour",storageBucket:"speed-supercar-tour.firebasestorage.app",messagingSenderId:"15787212995",appId:"1:15787212995:web:23b75ef1c5faf63fb9e276"};
 const FBB='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const ACC={uid:LS.get('nightline.uid')||'',user:null,st:'guest',syncT:0};
 try{ACC.user=JSON.parse(LS.get('nightline.user')||'null')}catch(e){}
@@ -639,7 +639,7 @@ function loadProf(key){const o=JSON.parse(PROF0);try{Object.assign(o,JSON.parse(
 let prof=loadProf(profKey());
 if(prof.vol)Object.assign(vol,prof.vol);
 let cloudTm=0;
-const saveProf=()=>{if(ACC.st!=='sync')prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
+const saveProf=()=>{if(ACC.st==='sync')return;prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
 function cloudSave(now){if(ACC.st!=='in'||!FB)return Promise.resolve();clearTimeout(cloudTm);const go=()=>{const uid=ACC.uid,F=FB.F,n=ACC.sv;if(!uid)return Promise.resolve();
     return F.setDoc(F.doc(FB.db,'players',uid),{data:JSON.stringify(prof),name:String(prof.name).slice(0,24),rp:prof.rp|0,t:prof._t||Date.now(),ts:F.serverTimestamp()}).then(()=>{ACC.syncT=Date.now();ACC.off=0;if(ACC.sv===n)ACC.dirty=0;accRefresh()}).catch(e=>{ACC.off=1;accRefresh()})};
   if(now)return go();cloudTm=setTimeout(go,2500);return Promise.resolve()}
@@ -664,7 +664,10 @@ async function onAuth(u){
       if((!prof.name||prof.name==='車手')&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
       toast(moved?'已把這台裝置的進度存進你的 Google 帳號':'歡迎！你的進度會自動存在雲端')}
     else await cloudSave(1);
-  }catch(e){ACC.st='in';ACC.off=1}
+  }catch(e){
+    if(!hadLocal){const c=e&&e.code||'';toast((c==='permission-denied'?'雲端存檔的規則還沒設定好':c==='not-found'?'雲端存檔的資料庫還沒建立':'暫時連不上雲端存檔')+'，先用遊客模式，進度不會不見',7000);
+      try{await FB.U.signOut(FB.auth)}catch(e2){ACC.st='guest';useAccount('')}accRefresh();return}
+    ACC.st='in';ACC.off=1}
   accRefresh()}
 function authMsg(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
   if(c==='nocfg')return 'Google 登入還在設定中，很快就會開放';
