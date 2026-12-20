@@ -209,7 +209,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #pad div{display:flex;gap:10px}
 #pad button{min-width:72px;min-height:60px;background:#1a2030;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 #pad button[data-k=u]{background:var(--acc);color:#1a1006}
-@media (pointer:coarse){#pad{display:flex;flex-wrap:wrap}}
+/* tablet / phone: nothing under the game screen; the controls only appear on top of the picture while racing */
+@media (pointer:coarse){.about{display:none}}
 /* tablet / phone race view: full-screen picture, joystick bottom-left, round gas and brake bottom-right */
 body.imm{overflow:hidden;height:100dvh;overscroll-behavior:none}body.imm header,body.imm .about{display:none}
 body.imm main{position:fixed;inset:0;max-width:none;margin:0;padding:0;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center}
