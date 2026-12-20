@@ -47,7 +47,12 @@ header p{margin:6px 0 0;color:var(--mute)}
 .lobby{position:relative;width:100%;height:100%;min-height:300px}
 .prof{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:rgba(8,11,18,.74);border:1px solid rgba(255,255,255,.12);border-radius:14px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
 .prof:hover{border-color:var(--acc)}
-.ava{width:60px;height:60px;border-radius:12px;overflow:hidden;border:2px solid var(--acc);flex:none}
+.ava{width:60px;height:60px;border-radius:12px;overflow:hidden;border:2px solid var(--acc);flex:none;position:relative}.ava img,.pava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pava{position:relative;display:block;width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none}
+.gst{display:block;font:600 11.5px "Noto Sans TC",sans-serif;font-style:normal;color:#8fd0ff;margin:-1px 0 1px}.gst.off{color:#ffb36b}
+.gsign{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;background:#fff;color:#1f1f1f;border:0;border-radius:999px;font:600 14px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}.gsign svg{width:22px;height:22px;flex:none}.gsign:disabled{opacity:.7;cursor:default}.gsign:hover:not(:disabled){background:#f1f3f4}
+.lobby>.gsign{position:absolute;left:16px;top:104px}@media (max-width:560px){.lobby>.gsign{top:92px;left:auto;right:16px;padding:8px 12px 8px 8px;font-size:12.5px}.lobby>.gsign svg{width:18px;height:18px}}
+.accb{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(77,141,255,.08);border:1px solid rgba(77,141,255,.28)}.accb.guest{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}.accb>div{flex:1;display:flex;flex-direction:column;gap:2px}.accb small{color:var(--mute);font-size:12.5px}.accb .gi svg{width:26px;height:26px;display:block}.accb .ghost{flex:none}@media (max-width:560px){.accb{flex-wrap:wrap}.accb .gsign{width:100%;justify-content:center}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:200;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:rgba(12,16,26,.96);border:1px solid rgba(255,255,255,.16);color:var(--ink);font:500 14.5px "Noto Sans TC",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .25s,transform .25s;word-break:break-all}#toast.on{opacity:1;transform:translate(-50%,0)}
 .ava svg{display:block;width:100%;height:100%}
 .prof b{display:block;font-size:18px;line-height:1.2}.prof span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .lname{position:absolute;left:22px;bottom:20px;text-align:left}
@@ -74,9 +79,14 @@ header p{margin:6px 0 0;color:var(--mute)}
 .start:hover{filter:brightness(1.08)}
 .stw{position:absolute;right:22px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:4px}.stw .start{position:static}
 .rankb{width:126px;height:134px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));transition:transform .15s}.rankb:hover{transform:translateY(-2px) scale(1.04)}
-.rankb svg{width:100%;height:100%;display:block;overflow:visible}.prk{margin-left:auto;width:62px;height:66px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}.prk svg{width:100%;height:100%;overflow:visible}.lobby .rankb:disabled{opacity:1;cursor:default;transform:none}
+.rankb svg{width:100%;height:100%;display:block;overflow:visible}.tgod{font-weight:800;background:linear-gradient(90deg,#ffe27a,#ff8fd8,#7fd8ff,#ffe27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tgod 4s linear infinite}@keyframes tgod{to{background-position:200% 0}}
+.tlad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 4px}.tl{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 7px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:12px}.tl .tlb{width:46px;height:50px}.tl .tlb svg{width:100%;height:100%;overflow:visible}.tl small{color:var(--mute);font-size:10.5px}.tl.lock .tlb{filter:grayscale(.9) brightness(.55)}.tl.lock .tln{opacity:.5}@media (max-width:560px){.tlad{grid-template-columns:repeat(4,1fr)}}.tl.cur{border-color:rgba(255,165,58,.7);background:rgba(255,165,58,.08)}.prk{margin-left:auto;width:62px;height:66px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}.prk svg{width:100%;height:100%;overflow:visible}.lobby .rankb:disabled{opacity:1;cursor:default;transform:none}
 .rkshn{animation:rkshn 4.6s ease-in-out infinite}@keyframes rkshn{0%,55%{transform:translateX(-90px)}85%,100%{transform:translateX(150px)}}
 .rkglow{animation:rkg 2.6s ease-in-out infinite}@keyframes rkg{50%{opacity:.08}}
+.rkrot{transform-origin:70px 74px;animation:rkrot 24s linear infinite}.rkrev{animation-duration:16s;animation-direction:reverse}@keyframes rkrot{to{transform:rotate(360deg)}}
+.rkfl{transform-origin:70px 118px;animation:rkfl 1.1s ease-in-out infinite}.rkfl2{animation-duration:.8s;animation-delay:-.3s}@keyframes rkfl{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.95)}}
+.rktw{animation:rktw 3.2s ease-in-out infinite}@keyframes rktw{0%,60%,100%{transform:scale(.2);opacity:0}75%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rkshn,.rkglow,.rkrot,.rkfl,.rktw{animation:none}}
 @media (max-width:1020px) and (min-width:561px){.stw.mmon .rankb{display:none}}
 @media (max-width:560px){.stw{flex-direction:row;align-items:flex-end;gap:6px}.rankb{width:62px;height:66px}}
 .evbtn{position:absolute;right:16px;top:16px;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;background:rgba(8,11,18,.74);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--ink);font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
@@ -258,7 +268,7 @@ const FT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',FN='"Cha
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:glc,antialias:true,powerPreference:'high-performance'})}
 catch(e){$('load').textContent='這個瀏覽器無法啟動 WebGL，3D 畫面沒辦法顯示。';throw e}
-let QL=2;try{const q=JSON.parse(localStorage.getItem('nightline.prof')||'{}').q;if(q===0||q===1||q===2)QL=q}catch(e){}let hiQ=QL>=1;const QN=['中','高','極致'];
+let QL=2;try{const q=+(localStorage.getItem('nightline.q')??JSON.parse(localStorage.getItem('nightline.prof')||'{}').q);if(q===0||q===1||q===2)QL=q}catch(e){}let hiQ=QL>=1;const QN=['中','高','極致'];
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;const EXPK=1.0;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(60,16/9,.1,3200);
@@ -614,10 +624,69 @@ function go(){ov.hidden=true;document.activeElement?.blur?.();stage.focus({preve
 function startPro(){reset();mode='pro';setWorld();s=1000;px=0;v=140/3.6;for(const c of chasers){c.dz=-110-rnd()*15;c.lat=c.side*3.4}spawnTraffic(1080,2250,12);S='intro';go()}
 function startDemo(){reset();mode='demo';setWorld();s=1500;px=0;v=120/3.6;spawnTraffic(1580,2350,6);S='intro';go()}
 const AVA='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffbd66"/><stop offset="1" stop-color="#d9661a"/></linearGradient><radialGradient id="bgA" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#0c111c"/></radialGradient></defs><rect width="64" height="64" fill="url(#bgA)"/><path d="M9 44c0-17 11-29 26-29 11 0 19 7 20 18l1 9c0 5-3 8-8 8H16c-4 0-7-2-7-6z" fill="url(#hg)"/><path d="M29 27h23c2 0 4 2 4 4v6c0 2-2 4-4 4H33c-3 0-6-2-6-6v-4c0-2 1-4 2-4z" fill="#0b0f18"/><path d="M33 30h18" stroke="#7fc0ff" stroke-width="2" opacity=".55" stroke-linecap="round"/><path d="M11 39c8-2 15 2 17 11" stroke="#1a1006" stroke-width="3.5" fill="none"/><path d="M16 22c5-4 11-6 17-6" stroke="#fff" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/><text x="17" y="55" font-family="Chakra Petch,sans-serif" font-size="10" font-weight="700" fill="#1a1006">7</text></svg>';
-let prof={name:'車手',races:0,best:0,wins:0,pts:null,gold:0,cars:['Mazda'],car:'Mazda',sens:1,login:{last:'',streak:0},rp:0,up:{},paint:{},track:'lm'};try{Object.assign(prof,JSON.parse(localStorage.getItem('nightline.prof')||'{}'))}catch(e){}
-if(prof.pts==null){prof.pts=prof.coins||0;delete prof.coins}
+/* ---- accounts: guest save on this device, or a Google account synced to Firestore (players/{uid}) ---- */
+const PROF0=JSON.stringify({name:'車手',races:0,best:0,wins:0,pts:null,gold:0,cars:['Mazda'],car:'Mazda',sens:1,login:{last:'',streak:0},rp:0,up:{},paint:{},track:'lm'});
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const GUEST='nightline.prof',SITE='https://robbie1030118-sudo.github.io/Robbie0118/';
+/* Firebase web config (public by design; access is limited by the Firestore rules) */
+const FB_CFG=null;
+const FBB='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const ACC={uid:LS.get('nightline.uid')||'',user:null,st:'guest',syncT:0};
+try{ACC.user=JSON.parse(LS.get('nightline.user')||'null')}catch(e){}
+if(ACC.uid&&FB_CFG)ACC.st='sync';else if(ACC.uid&&!FB_CFG){ACC.uid='';ACC.user=null}
+const profKey=()=>ACC.uid?'nightline.acct.'+ACC.uid:GUEST;
+function loadProf(key){const o=JSON.parse(PROF0);try{Object.assign(o,JSON.parse(LS.get(key)||'{}'))}catch(e){}if(o.pts==null){o.pts=o.coins||0;delete o.coins}return o}
+let prof=loadProf(profKey());
 if(prof.vol)Object.assign(vol,prof.vol);
-const saveProf=()=>{try{localStorage.setItem('nightline.prof',JSON.stringify(prof))}catch(e){}};
+let cloudTm=0;
+const saveProf=()=>{if(ACC.st!=='sync')prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
+function cloudSave(now){if(ACC.st!=='in'||!FB)return Promise.resolve();clearTimeout(cloudTm);const go=()=>{const uid=ACC.uid,F=FB.F,n=ACC.sv;if(!uid)return Promise.resolve();
+    return F.setDoc(F.doc(FB.db,'players',uid),{data:JSON.stringify(prof),name:String(prof.name).slice(0,24),rp:prof.rp|0,t:prof._t||Date.now(),ts:F.serverTimestamp()}).then(()=>{ACC.syncT=Date.now();ACC.off=0;if(ACC.sv===n)ACC.dirty=0;accRefresh()}).catch(e=>{ACC.off=1;accRefresh()})};
+  if(now)return go();cloudTm=setTimeout(go,2500);return Promise.resolve()}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&ACC.st==='in'&&ACC.dirty)cloudSave(1)});
+let FB=null,fbP=null;
+function fbLoad(){if(!FB_CFG)return Promise.reject(Object.assign(new Error('nocfg'),{code:'nocfg'}));
+  return fbP||(fbP=Promise.all(['app','auth','firestore-lite'].map(n=>import(FBB+n+'.js'))).then(([A,U,F])=>{const app=A.initializeApp(FB_CFG),auth=U.getAuth(app);FB={U,F,auth,db:F.getFirestore(app)};U.onAuthStateChanged(auth,onAuth);U.getRedirectResult(auth).catch(()=>{});return FB}).catch(e=>{fbP=null;throw e}))}
+const hasProgress=g=>g.races>0||g.gold>0||g.rp>0||g.pts>0||(g.cars||[]).length>1;
+function setProf(o){const n=Object.assign(JSON.parse(PROF0),o);if(n.pts==null){n.pts=n.coins||0;delete n.coins}prof=n;if(prof.vol)Object.assign(vol,prof.vol);profChanged()}
+function profChanged(){try{if(S!=='lobby'||MM)return}catch(e){return}const t=TRACKS.find(x=>x.id===prof.track);if(t)curTrack=t;if(ov.querySelector('.pcard'))showProfile();else if(ov.className==='lob')showTitle()}
+function useAccount(uid){ACC.uid=uid;if(uid)LS.set('nightline.uid',uid);else{LS.del('nightline.uid');LS.del('nightline.user')}setProf(loadProf(profKey()))}
+async function onAuth(u){
+  if(!u){ACC.user=null;ACC.st='guest';if(ACC.uid)useAccount('');accRefresh();return}
+  ACC.user={name:u.displayName||'',mail:u.email||'',photo:u.photoURL||''};LS.set('nightline.user',JSON.stringify({name:ACC.user.name,photo:ACC.user.photo}));
+  const key='nightline.acct.'+u.uid,raw=LS.get(key),hadLocal=raw!=null;let localT=0;try{localT=JSON.parse(raw||'{}')._t||0}catch(e){}
+  ACC.st='sync';if(ACC.uid!==u.uid)useAccount(u.uid);accRefresh();
+  try{const F=FB.F,snap=await F.getDoc(F.doc(FB.db,'players',u.uid));
+    const cloud=snap.exists()?JSON.parse(snap.data().data||'{}'):null;
+    ACC.st='in';
+    if(cloud&&(!hadLocal||(cloud._t||0)>=localT)){setProf(cloud);LS.set(key,JSON.stringify(prof));ACC.syncT=Date.now()}
+    else if(!cloud&&!hadLocal){const g=loadProf(GUEST);let moved=false;if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST);moved=true}
+      if((!prof.name||prof.name==='車手')&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
+      toast(moved?'已把這台裝置的進度存進你的 Google 帳號':'歡迎！你的進度會自動存在雲端')}
+    else await cloudSave(1);
+  }catch(e){ACC.st='in';ACC.off=1}
+  accRefresh()}
+function authMsg(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled')return '';
+  if(c==='nocfg')return 'Google 登入還在設定中，很快就會開放';
+  if(c==='auth/network-request-failed')return '網路連線失敗，請稍後再試';
+  if(c==='auth/unauthorized-domain'||!FB)return '這個頁面不能登入，請到網站版登入：'+SITE.replace('https://','');
+  return '登入失敗（'+(c||e.message||'未知錯誤')+'）'}
+async function gLogin(){if(ACC.st==='wait')return;ACC.st='wait';accRefresh();
+  try{const F=await fbLoad();await F.U.signInWithPopup(F.auth,new F.U.GoogleAuthProvider())}
+  catch(e){const c=e&&e.code||'';if(FB&&(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')){try{await FB.U.signInWithRedirect(FB.auth,new FB.U.GoogleAuthProvider());return}catch(e2){e=e2}}
+    if(ACC.st==='wait')ACC.st=ACC.user?'in':'guest';const m=authMsg(e);if(m)toast(m,6500);accRefresh()}}
+async function gLogout(){if(!FB)return;try{await cloudSave(1)}catch(e){}try{await FB.U.signOut(FB.auth)}catch(e){toast('登出失敗，請再試一次')}}
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const accAva=()=>ACC.uid&&ACC.user&&ACC.user.photo?`<img src="${esc(ACC.user.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+const accLine=()=>ACC.st==='in'?(ACC.off?'<em class="gst off">☁ 未同步</em>':'<em class="gst">☁ 已同步</em>'):ACC.st==='sync'?'<em class="gst">☁ 同步中…</em>':'';
+function accLobby(){if(!FB_CFG)return '';if(ACC.uid)return '';return `<button class="gsign" data-a="glogin" ${MM||ACC.st==='wait'?'disabled':''}>${GICON}<span>${ACC.st==='wait'?'登入中…':'使用 Google 帳號登入'}</span></button>`}
+function accBox(){if(!FB_CFG)return '';
+  if(ACC.uid){const u=ACC.user||{};return `<div class="accb"><span class="gi">${GICON}</span><div><b>${esc(u.name||'Google 帳號')}</b>${u.mail?`<small>${esc(u.mail)}</small>`:''}<small>${ACC.st==='sync'?'正在同步雲端進度…':ACC.off?'暫時連不上雲端，進度先存在這台裝置，連線後會自動同步':'進度已存在雲端，換手機或電腦登入都能接著玩'}</small></div><button class="ghost" data-a="glogout">登出</button></div>`}
+  return `<div class="accb guest"><div><b>遊客模式</b><small>進度只存在這台裝置。登入 Google 帳號後，換手機或電腦都能接著玩。</small></div><button class="gsign" data-a="glogin" ${ACC.st==='wait'?'disabled':''}>${GICON}<span>${ACC.st==='wait'?'登入中…':'使用 Google 帳號登入'}</span></button></div>`}
+function accRefresh(){const a=ov.querySelector('.accb');if(a)a.outerHTML=accBox();const g=ov.querySelector('.lobby>.gsign');if(g)g.outerHTML=accLobby()||'<i hidden></i>';else if(ov.className==='lob'&&!ACC.uid&&FB_CFG){const l=ov.querySelector('.lobby');if(l)l.insertAdjacentHTML('beforeend',accLobby())}
+  const q=ov.querySelector('.prof .gst');if(q)q.outerHTML=accLine()||'<i hidden></i>';else{const nb=ov.querySelector('.prof b');if(nb&&accLine())nb.insertAdjacentHTML('afterend',accLine())}
+  const av=ov.querySelector('.prof .ava');if(av){const im=av.querySelector('img');if(!im&&accAva())av.insertAdjacentHTML('beforeend',accAva());else if(im&&!ACC.uid)im.remove()}}
+let toastTm=0;function toast(m,ms=3800){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('on'),ms)}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let MM=null;const MMN={rank:'排位賽',quick:'快速賽・早晨',endu:'耐力賽',long:'長距離耐力賽'};
 function mmHTML(){const m=MM;return `<div class="mm${m.ok?' ok':''}"><div class="mmr"><span id="mmT">${m.ok?'✓':fmtMM(m.t)}</span></div>
@@ -632,8 +701,8 @@ function mmTick(){if(!MM||S!=='lobby')return;const m=MM,nw=performance.now()/100
   else{if(m.t>=m.okT+1.3){const md=m.mode;MM=null;startRace(md)}}}
 function showTitle(){if(!curTrack)curTrack=TRACKS.find(t=>t.id===prof.track)||TRACKS[0];setupRace('quick');S='lobby';WX={rain:0,cloud:.2,wet:0,base:.2,ev:[]};envCloud=-1;radio=null;sub=null;
   for(const r of racers)r.o.g.visible=r===player;player.p=-70;player.lat=0;player.v=0;s=modP(player.p);px=0;v=0;
-  ov.className='lob';ov.innerHTML=`<div class="lobby"><button class="prof" data-a="name" title="個人資料" ${MM?'disabled':''}><span class="ava">${AVA}</span><span><b>${esc(prof.name)}</b><span>積分 <span class="coins">${prof.pts}</span>・金幣 <span class="coins" style="color:#ffcf5a">${prof.gold}</span></span><span>出賽 ${prof.races} 場・${prof.best?'最佳第 '+prof.best+' 名':'尚無成績'}${prof.wins?'・冠軍 '+prof.wins+' 次':''}</span></span></button>
-  <div class="lname"><h2>極速<span class="nm">跑車旅</span></h2><p>${esc(bn(player.f)+' '+mn(player.f))} #${player.f.n}・${curTrack.zh}</p></div><button class="garbtn" data-a="garage" ${MM?'disabled':''}>${CARI}車庫</button><div class="stw${MM?' mmon':''}">${rankBtn()}${MM?'<button class="start wait" disabled>配對中</button>':'<button class="start" data-a="start">開始</button>'}</div>${MM?mmHTML():''}<button class="evbtn" data-a="events" ${MM?'disabled':''}>${EVI}活動中心${hubBadge()?`<i>${hubBadge()}</i>`:''}</button></div>`;ov.hidden=false}
+  ov.className='lob';ov.innerHTML=`<div class="lobby"><button class="prof" data-a="name" title="個人資料" ${MM?'disabled':''}><span class="ava">${AVA}${accAva()}</span><span><b>${esc(prof.name)}</b>${accLine()}<span>積分 <span class="coins">${prof.pts}</span>・金幣 <span class="coins" style="color:#ffcf5a">${prof.gold}</span></span><span>出賽 ${prof.races} 場・${prof.best?'最佳第 '+prof.best+' 名':'尚無成績'}${prof.wins?'・冠軍 '+prof.wins+' 次':''}</span></span></button>
+  <div class="lname"><h2>極速<span class="nm">跑車旅</span></h2><p>${esc(bn(player.f)+' '+mn(player.f))} #${player.f.n}・${curTrack.zh}</p></div><button class="garbtn" data-a="garage" ${MM?'disabled':''}>${CARI}車庫</button><div class="stw${MM?' mmon':''}">${rankBtn()}${MM?'<button class="start wait" disabled>配對中</button>':'<button class="start" data-a="start">開始</button>'}</div>${MM?mmHTML():''}<button class="evbtn" data-a="events" ${MM?'disabled':''}>${EVI}活動中心${hubBadge()?`<i>${hubBadge()}</i>`:''}</button>${accLobby()}</div>`;ov.hidden=false}
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),today=()=>dstr(new Date()),yday=()=>dstr(new Date(Date.now()-864e5));
 const EVENTS=[
   {id:'d_sprint',tg:'每日',c:'d',t:'晨間衝刺',d:'快速賽拿到前 3 名',rw:200,ok:r=>r.kind==='quick'&&r.pos<=3},
@@ -902,8 +971,8 @@ function showPicker(){ov.className='';const D=curTrack,L=D.laps;
 function showProfile(){ov.className='';const bl=prof.bestLap||{},tr=prof.trap||{},cars=(prof.cars||[]).length,wr=prof.races?Math.round((prof.wins||0)/prof.races*100):0;
   const st=(k,v)=>`<div class="pst"><span>${k}</span><b>${v}</b></div>`;
   const rows=TRACKS.map(t=>`<tr><td>${t.zh}</td><td>${fmtL(bl[t.id])}</td><td>${tr[t.id]?tr[t.id]+' km/h':'—'}</td></tr>`).join('');
-  ov.innerHTML=`<div class="card wide pcard"><div class="phead"><span class="pava">${AVA}</span><div><h2 style="margin:0">${esc(prof.name)}</h2><p style="margin:4px 0 0">排位 ${tierTag()}</p></div><span class="prk">${(()=>{const k=tierI(prof.rp),t=TIERS[k],nx=TIERS[k+1];return rankSVG(k,nx?(prof.rp-t[1])/(nx[1]-t[1]):1)})()}</span><button class="ghost" data-a="rename">改名字</button></div>
-  <div class="pgrid">${st('出賽',prof.races||0)}${st('冠軍',prof.wins||0)}${st('勝率',wr+'%')}${st('最佳名次',prof.best?'第 '+prof.best+' 名':'—')}${st('金幣',prof.gold)}${st('積分',prof.pts)}${st('擁有車輛',cars+' 台')}${st('目前座駕',esc(bnK(prof.car||player.f.b)))}</div>
+  ov.innerHTML=`<div class="card wide pcard"><div class="phead"><span class="pava">${AVA}${accAva()}</span><div><h2 style="margin:0">${esc(prof.name)}</h2><p style="margin:4px 0 0">排位 ${tierTag()}</p></div><span class="prk">${(()=>{const k=tierI(prof.rp),t=TIERS[k],nx=TIERS[k+1];return rankSVG(k,nx?(prof.rp-t[1])/(nx[1]-t[1]):1)})()}</span><button class="ghost" data-a="rename">改名字</button></div>${accBox()}
+  <div class="pgrid">${st('出賽',prof.races||0)}${st('冠軍',prof.wins||0)}${st('勝率',wr+'%')}${st('最佳名次',prof.best?'第 '+prof.best+' 名':'—')}${st('金幣',prof.gold)}${st('積分',prof.pts)}${st('擁有車輛',cars+' 台')}${st('目前座駕',esc(bnK(prof.car||player.f.b)))}</div><h3 style="margin:16px 0 0;font-size:15px">段位</h3><div class="tlad">${TIERS.map((t,i)=>{const k=tierI(prof.rp);return `<div class="tl ${i<k?'got':i===k?'cur':'lock'}" title="${t[0]}：${t[1]} RP 以上"><span class="tlb">${rankSVG(i,i<k?1:i===k?(TIERS[i+1]?(prof.rp-t[1])/(TIERS[i+1][1]-t[1]):1):0)}</span><span class="tln">${tierName(i)}</span><small>${t[1]} RP</small></div>`}).join('')}</div>
   <table class="ptab"><tr><th>賽道</th><th>最快圈</th><th>極速</th></tr>${rows}</table>
   <div class="btns"><button data-a="title" class="ghost">返回大廳</button></div></div>`}
 function showRename(){ov.className='';ov.innerHTML=`<div class="card"><h2>車手名字<br><span>DRIVER</span></h2><p><input id="pname" maxlength="16" value="${esc(prof.name)}" style="font:600 20px 'Noto Sans TC',sans-serif;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#0e1320;color:#fff;width:min(280px,80vw);text-align:center"></p><div class="btns" style="margin-top:12px"><button data-a="setname">確定</button><button data-a="name" class="ghost">取消</button></div></div>`;const i=$('pname');i.focus();i.select();i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ov.querySelector('[data-a=setname]').click()})}
@@ -1548,27 +1617,36 @@ function useCircuit(D){curTrack=D;for(const k in CIRC)CIRC[k].g.visible=false;le
   lmG.visible=true;LMT=c.t}
 const morn=()=>rkind==='quick'||rkind==='rank'||S==='lobby';
 const RKN={quick:'快速賽',endu:'耐力賽',long:'長距離耐力賽',rank:'排位賽'};
-const TIERS=[['青銅',0,'#d39a6a'],['白銀',100,'#cfd8e4'],['黃金',220,'#ffcf5a'],['白金',360,'#7fe3d6'],['鑽石',520,'#8fb8ff'],['大師',700,'#ff7ad9']];
+const TIERS=[['青銅',0,'#d39a6a'],['白銀',100,'#cfd8e4'],['黃金',220,'#ffcf5a'],['白金',360,'#7fe3d6'],['鑽石',520,'#8fb8ff'],['大師',700,'#ff7ad9'],['宗師',900,'#ff6b5e'],['王者',1150,'#b48cff'],['傳奇',1450,'#ffab45'],['神話',1800,'#4de6ff'],['極速之神',2200,'#ffe27a']];
 const tierI=rp=>{let k=0;TIERS.forEach((t,i)=>{if(rp>=t[1])k=i});return k};
-const RKP=[['#f6d2ae','#c98a55','#5e3519'],['#ffffff','#c4ccd6','#5d6570'],['#fff3b0','#f2c14a','#7a4e0c'],['#e6fffb','#7fe3d6','#226b66'],['#eef4ff','#8fb8ff','#26408a'],['#ffe6f7','#ff7ad9','#6a1659']];
+const RKP=[['#f6d2ae','#c98a55','#5e3519'],['#ffffff','#c4ccd6','#5d6570'],['#fff3b0','#f2c14a','#7a4e0c'],['#e6fffb','#7fe3d6','#226b66'],['#eef4ff','#8fb8ff','#26408a'],['#ffe6f7','#ff7ad9','#6a1659'],['#ffe0dc','#ff5d55','#6b0f16'],['#f1e6ff','#a77bff','#36176e'],['#fff1c9','#ff9a2e','#7a2a05'],['#e0fffb','#38e1ff','#0a4560'],['#ffffff','#ffd75e','#4a2266']];
 /* rank emblem: metal shield, dark enamel, chevrons -> star -> wings -> gem -> crown as the tier rises; bar = progress to next tier */
 function rankSVG(k,f){const P=RKP[k],id='rk'+k,sh='M70 18 L110 33 V70 C110 100 92 119 70 131 C48 119 30 100 30 70 V33 Z',si='M70 27 L101 39 V70 C101 94 86 110 70 120 C54 110 39 94 39 70 V39 Z',met=`fill="url(#${id}a)" stroke="${P[2]}" stroke-width="1.6" stroke-linejoin="round"`;
-  let o=`<svg viewBox="-6 -8 152 162" role="img"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".5" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>
-<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".35" stop-color="${P[1]}"/><stop offset=".7" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient>
+  let o=`<svg viewBox="-6 -8 152 162" role="img"><defs>${k===10?`<linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe8"/><stop offset=".28" stop-color="#ffd75e"/><stop offset=".55" stop-color="#ff8fd8"/><stop offset=".8" stop-color="#7fb8ff"/><stop offset="1" stop-color="#4a2266"/></linearGradient>
+<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset=".2" stop-color="#ffcf5a"/><stop offset=".42" stop-color="#ff7ad9"/><stop offset=".64" stop-color="#7fe3ff"/><stop offset=".84" stop-color="#b48cff"/><stop offset="1" stop-color="#ffcf5a"/><animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient>`:`<linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".5" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>
+<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".35" stop-color="${P[1]}"/><stop offset=".7" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient>`}
 <radialGradient id="${id}c" cx=".5" cy=".32" r=".75"><stop offset="0" stop-color="#262d44"/><stop offset="1" stop-color="#07090f"/></radialGradient>
 <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><clipPath id="${id}k"><path d="${sh}"/></clipPath></defs>`;
+<filter id="${id}f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><radialGradient id="${id}m" cx=".5" cy=".62" r=".62"><stop offset=".35" stop-color="${k===10?'#ffffff':'#fff0a0'}"/><stop offset=".62" stop-color="${k===10?'#ffd75e':'#ff9a2e'}"/><stop offset="1" stop-color="${k===10?'#ff5fc8':'#ff3d1f'}"/></radialGradient><clipPath id="${id}k"><path d="${sh}"/></clipPath></defs>`;
+  if(k>=9){let d='';for(let i=0;i<16;i++){const a=i*Math.PI/8,b=.07;d+=`M${(70+Math.cos(a-b)*20).toFixed(1)} ${(74+Math.sin(a-b)*20).toFixed(1)} L${(70+Math.cos(a)*78).toFixed(1)} ${(74+Math.sin(a)*78).toFixed(1)} L${(70+Math.cos(a+b)*20).toFixed(1)} ${(74+Math.sin(a+b)*20).toFixed(1)} Z`}o+=`<g class="rkrot"><path d="${d}" fill="${k===10?'#fff1b0':P[1]}" opacity="${k===10?.42:.3}"/></g>`}
+  if(k>=8){const fl='M70 -6 C78 8 92 6 96 -2 C100 12 112 16 120 10 C118 28 126 40 134 44 C124 52 122 66 128 80 C116 80 110 92 112 104 L70 132 L28 104 C30 92 24 80 12 80 C18 66 16 52 6 44 C14 40 22 28 20 10 C28 16 40 12 44 -2 C48 6 62 8 70 -6 Z';if(k!==9)o+=`<g class="rkfl"><path d="${fl}" fill="url(#${id}m)" opacity=".92"/></g><g class="rkfl rkfl2"><path d="${fl}" transform="translate(70 92) scale(.78) translate(-70 -92)" fill="#fff6c8" opacity=".38"/></g>`}
+  if(k>=9)o+=`<circle cx="70" cy="74" r="67" fill="none" stroke="${k===10?'#ffe27a':P[1]}" stroke-width="2.4" opacity=".75"/><g class="rkrot rkrev"><circle cx="70" cy="74" r="61" fill="none" stroke="${P[0]}" stroke-width="1.6" stroke-dasharray="3 7" opacity=".8"/></g>`;
   if(k>=4)o+=`<circle class="rkglow" cx="70" cy="74" r="58" fill="${P[1]}" opacity=".3" filter="url(#${id}f)"/>`;
-  if(k>=3){const F=['M34 44 Q12 36 2 16 Q22 30 36 34 Z','M32 60 Q8 56 -2 38 Q18 50 34 52 Z','M32 76 Q10 78 0 62 Q18 70 33 69 Z'].concat(k===5?['M34 92 Q14 100 4 88 Q20 90 35 86 Z']:[]),w=F.map(d=>`<path d="${d}"/>`).join('');o+=`<g ${met}>${w}</g><g transform="translate(140 0) scale(-1 1)" ${met}>${w}</g>`}
-  if(k===5)o+=`<path d="M50 22 L45 2 L58 12 L70 -3 L82 12 L95 2 L90 22 Z" ${met}/>`+[[45,2],[70,-3],[95,2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${P[0]}" stroke="${P[2]}"/>`).join('');
+  if(k>=3){const F=['M34 44 Q12 36 2 16 Q22 30 36 34 Z','M32 60 Q8 56 -2 38 Q18 50 34 52 Z','M32 76 Q10 78 0 62 Q18 70 33 69 Z'].concat(k>=5?['M34 92 Q14 100 4 88 Q20 90 35 86 Z']:[]).concat(k>=6?['M38 106 Q20 118 10 110 Q24 108 39 100 Z']:[]).concat(k>=8?['M40 30 Q26 16 22 -2 Q34 12 44 22 Z']:[]),w=F.map(d=>`<path d="${d}"/>`).join('');o+=`<g ${met}>${w}</g><g transform="translate(140 0) scale(-1 1)" ${met}>${w}</g>`}
+  if(k>=6){let lv='';for(let i=0;i<7;i++){const t=.1+i*.135,u=1-t,x=u*u*48+2*u*t*16+t*t*24,y=u*u*136+2*u*t*126+t*t*80,dx=2*u*(16-48)+2*t*(24-16),dy=2*u*(126-136)+2*t*(80-126),a=Math.atan2(dy,dx)*180/Math.PI;lv+=`<path d="M0 0 Q6 -5 13 0 Q6 5 0 0 Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a-38).toFixed(0)})"/><path d="M0 0 Q6 -5 13 0 Q6 5 0 0 Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a+38).toFixed(0)})"/>`}const st=`<path d="M48 136 Q16 126 24 80" fill="none" stroke="${P[2]}" stroke-width="2"/>`;o+=`<g ${met}>${st}${lv}</g><g transform="translate(140 0) scale(-1 1)" ${met}>${st}${lv}</g>`}
+  if(k===5||k===6)o+=`<path d="M50 22 L45 2 L58 12 L70 -3 L82 12 L95 2 L90 22 Z" ${met}/>`+[[45,2],[70,-3],[95,2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${P[0]}" stroke="${P[2]}"/>`).join('');
+  if(k>=7)o+=`<path d="M44 24 L37 0 L51 11 L60 -5 L70 7 L80 -5 L89 11 L103 0 L96 24 Z" ${met}/><path d="M46 19 H94" stroke="${P[2]}" stroke-width="1.4" opacity=".7"/>`+[[37,0],[60,-5],[80,-5],[103,0]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${P[0]}" stroke="${P[2]}"/>`).join('')+`<path d="M70 -12 L75 -4 L70 4 L65 -4 Z" fill="${k===10?'#ff7ad9':'#ff4d5e'}" stroke="${P[2]}" stroke-width="1.2"/>`;
   o+=`<path d="${sh}" fill="url(#${id}b)" stroke="${P[2]}" stroke-width="2"/><path d="${si}" fill="url(#${id}c)" stroke="${P[0]}" stroke-opacity=".55" stroke-width="1.5"/>`;
   if(k<=3){const n=[1,2,3,3][k],top=k>=2,cy=top?82:74,y0=cy-(20+(n-1)*13)/2;for(let j=0;j<n;j++){const y=y0+j*13;o+=`<path d="M51 ${y} L70 ${y+11} L89 ${y} L89 ${y+9} L70 ${y+20} L51 ${y+9} Z" ${met}/>`}
     if(top){let d='';for(let i=0;i<10;i++){const r=i%2?3.4:8,a=(-90+i*36)*Math.PI/180;d+=(i?'L':'M')+(70+Math.cos(a)*r).toFixed(1)+' '+(52+Math.sin(a)*r).toFixed(1)}o+=`<path d="${d}Z" ${met}/>`}}
   else o+=`<path d="M57 62 H83 L93 74 L70 102 L47 74 Z" ${met}/><path d="M47 74 H93 M57 62 L63 74 L70 62 L77 74 L83 62 M63 74 L70 102 L77 74" fill="none" stroke="${P[2]}" stroke-opacity=".75" stroke-width="1.2"/><path d="M60 66 L64 72" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+  if(k>=6){const n=k-5;for(let j=0;j<n;j++){const cx=70+(j-(n-1)/2)*12.5;let d='';for(let i=0;i<10;i++){const r=i%2?2.6:6,a=(-90+i*36)*Math.PI/180;d+=(i?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)}o+=`<path d="${d}Z" fill="${P[0]}" stroke="${P[1]}" stroke-width="1"/>`}}
+  if(k===10)o+=[[18,24,0],[124,30,.8],[10,104,1.6],[130,108,2.4]].map(([x,y,dl])=>`<path class="rktw" style="animation-delay:${dl}s;transform-origin:${x}px ${y}px" d="M${x} ${y-8} L${x+2} ${y-2} L${x+8} ${y} L${x+2} ${y+2} L${x} ${y+8} L${x-2} ${y+2} L${x-8} ${y} L${x-2} ${y-2} Z" fill="#fff"/>`).join('');
   o+=`<g clip-path="url(#${id}k)"><path d="M30 16 H110 V58 Q70 70 30 58 Z" fill="#fff" opacity=".09"/><g transform="rotate(18 70 70)"><rect class="rkshn" x="-10" y="-20" width="34" height="190" fill="url(#${id}s)"/></g></g>`;
   o+=`<rect x="36" y="142" width="68" height="7" rx="3.5" fill="rgba(255,255,255,.16)"/><rect x="36" y="142" width="${(68*clamp(f,0,1)).toFixed(1)}" height="7" rx="3.5" fill="${P[1]}"/></svg>`;return o}
 function rankBtn(){const k=tierI(prof.rp),t=TIERS[k],nx=TIERS[k+1],f=nx?(prof.rp-t[1])/(nx[1]-t[1]):1;return `<button class="rankb" data-a="name" title="段位：${t[0]}・${prof.rp} RP" aria-label="段位 ${t[0]}，${prof.rp} RP" ${MM?'disabled':''}>${rankSVG(k,f)}</button>`}
-const tierTag=()=>{const k=tierI(prof.rp),t=TIERS[k];return `<span style="color:${t[2]};font-weight:700">${t[0]}</span> ${prof.rp} RP`};
+const tierName=k=>{const t=TIERS[k];return k===10?`<span class="tgod">${t[0]}</span>`:`<span style="color:${t[2]};font-weight:700">${t[0]}</span>`};
+const tierTag=()=>`${tierName(tierI(prof.rp))} ${prof.rp} RP`;
 /* opponents: random driver names (fictional), re-rolled for every matchmaking */
 const DN={zs:'林陳黃張李王吳劉蔡楊許鄭謝郭洪曾周賴徐葉蕭簡江彭'.split(''),zg:['子翔','冠宇','柏翰','承恩','宇軒','品睿','家豪','俊傑','彥廷','詩涵','雨萱','欣妤','語彤','哲瑋','威廷','昱辰','皓宇','書豪','佩珊','志遠','宏文','孟哲','怡君','靖雯','振宇','建廷','思妤','睿恩'],
   wf:['Lukas','Mateo','Oliver','Noah','Felix','Leon','Hugo','Marco','Elena','Sofia','Clara','Nina','Theo','Ivan','Rafael','Diego','Jonas','Emil','Anton','Liam','Mia','Zoe','Omar','Lars','Arjun','Ines','Pablo','Nora'],
@@ -1583,7 +1661,7 @@ function setupRace(kind){reset();rkind=kind;laps=curTrack.laps[kind];mode='race'
   rain.visible=false;proG.visible=false;glc.style.filter='';filt='';RU.wet.value=0;sun.visible=true;sun.castShadow=hiQ;scene.fog=new THREE.FogExp2(0xbad4ee,.0008);envHour=-99;renderer.toneMappingExposure=1;
   genWeather();spP.fill(-999);spL.fill(0);lapTimes=[];player.lapN=-1;player.lapT0=0;raceRainMax=0;raceDrift=0;
   const grid=racers.filter(r=>r!==player);grid.splice(7,0,player);
-  grid.forEach((r,k)=>{r.o.g.visible=true;const row=k>>1,col=k&1;r.p=-(10+row*9+col*4.5);r.lat=col?2.6:-2.6;r.prevLat=r.lat;r.v=0;{const tb=rkind==='rank'?tierI(prof.rp):0;r.skill=r===player?1:Math.min(1.12,.96+rnd()*.1+tb*.012);r.vmax=82+rnd()*7+tb*.5;r.acc=9.5+rnd()*3.5+tb*.15}r.bias=(rnd()-.5)*3.2;r.lineK=.45+rnd()*.5;r.fq=.05+rnd()*.12;r.lf=.04+rnd()*.09;r.ph=rnd()*6.3;r.errT=0;r.agg=.85+rnd()*.75;
+  grid.forEach((r,k)=>{r.o.g.visible=true;const row=k>>1,col=k&1;r.p=-(10+row*9+col*4.5);r.lat=col?2.6:-2.6;r.prevLat=r.lat;r.v=0;{const t0=rkind==='rank'?tierI(prof.rp):0,tb=t0<=5?t0:5+(t0-5)*.6;r.skill=r===player?1:Math.min(1.12,.96+rnd()*.1+tb*.012);r.vmax=82+rnd()*7+tb*.5;r.acc=9.5+rnd()*3.5+tb*.15}r.bias=(rnd()-.5)*3.2;r.lineK=.45+rnd()*.5;r.fq=.05+rnd()*.12;r.lf=.04+rnd()*.09;r.ph=rnd()*6.3;r.errT=0;r.agg=.85+rnd()*.75;
     r.tyre=recTyre();r.pit=0;r.want=false;r.newTyre=null;r.box=PITBOX[racers.indexOf(r)];r.risk=rnd()*.16;r.stops=0;r.aq=0;r.stopT=0});
   car=player.o;s=modP(player.p);px=player.lat;v=0;camTh=at(s).th;cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null}
 function startRace(n){setupRace(n);pudPlace();AQ.t=0;AQ.said=0;RB.t=0;RB.was=0;MP.yel=0;TW.fill(100);DMG.f=DMG.r=DMG.said=0;HELI.on=0;HELI.t=10+rnd()*10;HELI.g.visible=false;trapShow=null;ST.lp=null;Object.assign(ST,{top:0,ovt:0,gl:0,gb:0,off:0,pos:0,pop:null,fw:0,wasOff:false});launchT=0;SEC.k=-1;SEC.show=null;SEC.prev=0;PS.clear();SK.clear();BG.heat=0;ov.className='';S='grid';cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null;
@@ -1593,7 +1671,7 @@ const order=()=>racers.slice().sort((a,b)=>b.p-a.p);
 function showResults(){ov.className='';const rows=finishOrder.map((r,i)=>`<tr${r===player?' class="me"':''}><td>${i+1}</td><td>${esc(dn(r))}</td><td>${bn(r.f)} ${mn(r.f)}</td><td>#${r.f.n}</td><td>${r.stops}</td></tr>`).join('');
   ov.innerHTML=`<div class="card wide"><h2>完賽<br><span>第 ${finishOrder.indexOf(player)+1} 名 / 12</span></h2><table class="res"><thead><tr><th>名次</th><th>車手</th><th>車輛</th><th>車號</th><th>進站</th></tr></thead><tbody>${rows}</tbody></table><div class="btns"><button data-a="go:${rkind}">再比一次</button><button data-a="title" class="ghost">回大廳</button></div></div>`;ov.hidden=false;
   const pos=finishOrder.indexOf(player)+1;const fl=lapTimes.length?Math.min(...lapTimes):null;prof.bestLap=prof.bestLap||{};const newRec=fl!=null&&(!prof.bestLap[curTrack.id]||fl<prof.bestLap[curTrack.id]);if(newRec)prof.bestLap[curTrack.id]=fl;const prize=PRIZE[pos-1]||0;prof.gold+=prize;let rpd=0;if(rkind==='rank'){const t0=tierI(prof.rp);rpd=RPD[pos-1];prof.rp=Math.max(0,prof.rp+rpd);const t1=tierI(prof.rp);rpd={d:rpd,up:t1>t0,down:t1<t0}}
-  ov.querySelector('.card h2').insertAdjacentHTML('afterend',`<p class="rwd">${prize?`獎金 <b>+${prize}</b> 金幣`:'前 3 名才有獎金'}${rkind==='rank'?`　排位 <b style="color:${rpd.d>=0?'#7fe08a':'#ff8a80'}">${rpd.d>=0?'+':''}${rpd.d} RP</b>　${tierTag()}${rpd.up?'　升段！':rpd.down?'　降段':''}`:''}${fl!=null?`<br>最快圈 <b>${fmtL(fl)}</b>${newRec?'　<b style="color:#7fe08a">新紀錄！</b>':''}`:''}</p><p class="rwd" style="font-size:13px;opacity:.85">極速 <b>${Math.round(ST.top)}</b> km/h・超車 <b>${ST.ovt}</b> 次・最大橫向 <b>${ST.gl.toFixed(1)}</b> G・最大煞車 <b>${Math.min(6,ST.gb).toFixed(1)}</b> G・出界 <b>${ST.off}</b> 次</p>`);prof.races++;if(!prof.best||pos<prof.best)prof.best=pos;if(pos===1)prof.wins++;saveProf();
+  ov.querySelector('.card h2').insertAdjacentHTML('afterend',`<p class="rwd">${prize?`獎金 <b>+${prize}</b> 金幣`:'前 3 名才有獎金'}${rkind==='rank'?`　排位 <b style="color:${rpd.d>=0?'#7fe08a':'#ff8a80'}">${rpd.d>=0?'+':''}${rpd.d} RP</b>　${tierTag()}${rpd.up?'　升段！'+tierName(tierI(prof.rp)):rpd.down?'　降段 '+tierName(tierI(prof.rp)):''}`:''}${fl!=null?`<br>最快圈 <b>${fmtL(fl)}</b>${newRec?'　<b style="color:#7fe08a">新紀錄！</b>':''}`:''}</p><p class="rwd" style="font-size:13px;opacity:.85">極速 <b>${Math.round(ST.top)}</b> km/h・超車 <b>${ST.ovt}</b> 次・最大橫向 <b>${ST.gl.toFixed(1)}</b> G・最大煞車 <b>${Math.min(6,ST.gb).toFixed(1)}</b> G・出界 <b>${ST.off}</b> 次</p>`);prof.races++;if(!prof.best||pos<prof.best)prof.best=pos;if(pos===1)prof.wins++;saveProf();
   const nd=evCheck({laps,kind:rkind,pos,stops:player.stops,rain:raceRainMax>.15,drift:Math.max(raceDrift,driftPts)});
   if(nd.length)ov.querySelector('.card').insertAdjacentHTML('beforeend',`<p class="evdone">活動達成：${nd.map(e=>e.t).join('、')}　回大廳到「活動中心」領取積分</p>`)}
 function raceUpdate(dt){shake=Math.max(0,shake-dt*1.2);if(sub){sub.t-=dt;if(sub.t<=0)sub=null}if(radio){radio.t-=dt;if(radio.t<=0)radio=null}updSparks(dt);hitCd-=dt;
@@ -2019,7 +2097,7 @@ hc.addEventListener('pointerdown',()=>adv());
 for(const b of document.querySelectorAll('#pad button')){const k=b.dataset.k;
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);keys[k]=true;adv()});
   for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{keys[k]=false})}
-ov.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audioInit();const a=b.dataset.a;if(!a.startsWith('lot')&&!a.startsWith('vol'))sfx.tick(.035,1700);garOpen=false;if(a==='start')showPicker();else if(a==='garage')showGarage();else if(/^g(sel|up|paint):/.test(a))garAct(a);else if(a.startsWith('trk:')){curTrack=TRACKS.find(t=>t.id===a.slice(4));prof.track=curTrack.id;saveProf();showPicker()}else if(a.startsWith('go:')){rollNames();MM={mode:a.slice(3),t:0,dur:3.5+Math.random()*4,n:1,ok:0};showTitle()}else if(a==='mmcancel'){MM=null;showTitle()}else if(a==='events')showEvents();else if(/^(tab|claim|ex|daily|buy|use|set|lot|vol)\b/.test(a))hubAct(a);else if(a==='name')showProfile();else if(a==='rename')showRename();else if(a==='setname'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);saveProf()}showProfile()}else showTitle()});
+ov.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;audioInit();const a=b.dataset.a;if(!a.startsWith('lot')&&!a.startsWith('vol'))sfx.tick(.035,1700);garOpen=false;if(a==='start')showPicker();else if(a==='garage')showGarage();else if(/^g(sel|up|paint):/.test(a))garAct(a);else if(a.startsWith('trk:')){curTrack=TRACKS.find(t=>t.id===a.slice(4));prof.track=curTrack.id;saveProf();showPicker()}else if(a.startsWith('go:')){rollNames();MM={mode:a.slice(3),t:0,dur:3.5+Math.random()*4,n:1,ok:0};showTitle()}else if(a==='mmcancel'){MM=null;showTitle()}else if(a==='events')showEvents();else if(/^(tab|claim|ex|daily|buy|use|set|lot|vol)\b/.test(a))hubAct(a);else if(a==='name')showProfile();else if(a==='glogin')gLogin();else if(a==='glogout')gLogout();else if(a==='rename')showRename();else if(a==='setname'){const n=$('pname').value.trim();if(n){prof.name=n.slice(0,16);saveProf()}showProfile()}else showTitle()});
 $('pitBtn').addEventListener('click',()=>{if(mode==='race')togglePit()});$('tyreBtn').addEventListener('click',()=>{if(mode==='race')toggleTyre()});
 const snd=$('snd');snd.addEventListener('click',()=>{muted=!muted;snd.textContent=muted?'聲音：關':'聲音：開';setVol()});
 const _sp=new THREE.Vector3(),_cf=new THREE.Vector3();function raysSync(){const ok=QL>=1&&mode==='race'&&sun.visible;if(!ok){rays.enabled=false;return}
@@ -2034,6 +2112,7 @@ const FPSM={t:0,n:0,manual:0,done:0};function fpsWatch(dt){if(FPSM.manual||FPSM.
 
 window.claude?.hot?.snapshot?.(()=>({frag:saved.frag}));
 function boot(d){saved.frag=!!(d&&d.frag);showTitle();requestAnimationFrame(loop)}
+if(FB_CFG)setTimeout(()=>fbLoad().catch(()=>{if(ACC.st==='sync'){ACC.st='in';ACC.off=1;accRefresh()}}),0);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
