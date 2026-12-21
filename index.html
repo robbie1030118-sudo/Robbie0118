@@ -302,7 +302,7 @@ const FT='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',FN='"Cha
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:glc,antialias:true,powerPreference:'high-performance'})}
 catch(e){$('load').textContent='這個瀏覽器無法啟動 WebGL，3D 畫面沒辦法顯示。';throw e}
-let QL=2,qSaved=false;try{const q=+(localStorage.getItem('nightline.q')??JSON.parse(localStorage.getItem('nightline.prof')||'{}').q);if(q===0||q===1||q===2){QL=q;qSaved=true}}catch(e){}let RS=1;let hiQ=QL>=1;const QN=['中','高','極致'];
+let QL=matchMedia('(pointer:coarse)').matches?0:2,qSaved=false;try{const q=+(localStorage.getItem('nightline.q')??JSON.parse(localStorage.getItem('nightline.prof')||'{}').q);if(q===0||q===1||q===2){QL=q;qSaved=true}}catch(e){}let RS=1;let hiQ=QL>=1;const QN=['中','高','極致'];
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;const EXPK=1.0;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(60,16/9,.1,3200);
@@ -673,7 +673,7 @@ function loadProf(key){const o=JSON.parse(PROF0);try{Object.assign(o,JSON.parse(
 let prof=loadProf(profKey());
 if(prof.vol)Object.assign(vol,prof.vol);
 let cloudTm=0;
-const saveProf=()=>{if(ACC.st==='sync')return;if(!prof._ns)prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));if(prof.q!=null)LS.set('nightline.q',prof.q);cloudSave()};
+const saveProf=()=>{if(ACC.st==='sync')return;if(!prof._ns)prof._t=Date.now();if(ACC.st==='in'){ACC.dirty=1;ACC.sv=(ACC.sv|0)+1}LS.set(profKey(),JSON.stringify(prof));cloudSave()};
 function cloudSave(now){if(ACC.st!=='in'||!FB)return Promise.resolve();clearTimeout(cloudTm);const go=()=>{const uid=ACC.uid,F=FB.F,n=ACC.sv;if(!uid)return Promise.resolve();
     return F.setDoc(F.doc(FB.db,'players',uid),{data:JSON.stringify(prof),name:String(prof.name).slice(0,24),rp:prof.rp|0,t:prof._t||Date.now(),ts:F.serverTimestamp()}).then(()=>{ACC.syncT=Date.now();ACC.off=0;if(ACC.sv===n)ACC.dirty=0;accRefresh()}).catch(e=>{ACC.off=1;accRefresh()})};
   if(now)return go();cloudTm=setTimeout(go,2500);return Promise.resolve()}
@@ -695,13 +695,14 @@ let syncRetry=0;
 async function cloudSync(first){const uid=ACC.uid;if(!uid||!FB||!ACC.user)return;const key='nightline.acct.'+uid,raw=LS.get(key),hadLocal=raw!=null;let lo={};try{lo=JSON.parse(raw||'{}')}catch(e){}const localT=lo._ns?0:(lo._t||0);
   try{const F=FB.F,snap=await F.getDoc(F.doc(FB.db,'players',uid));if(ACC.uid!==uid)return;
     const cloud=snap.exists()?JSON.parse(snap.data().data||'{}'):null;
-    ACC.st='in';const wasOff=ACC.off;ACC.off=0;clearTimeout(syncRetry);setTimeout(socialStart,0);
-    if(cloud&&(!hadLocal||(cloud._t||0)>=localT)){setProf(cloud);LS.set(key,JSON.stringify(prof));ACC.syncT=Date.now()}
+    ACC.st='in';const wasOff=ACC.off;ACC.off=0;ACC.err='';clearTimeout(syncRetry);setTimeout(socialStart,0);
+    const psc=g=>(g.races|0)*20+(g.rp|0)+(g.cars||[]).length*60+(g.gold|0)/50+(g.pts|0)/50;
+    if(cloud&&(!hadLocal||(lo._ns?psc(cloud)>=psc(lo):(cloud._t||0)>=localT))){setProf(cloud);LS.set(key,JSON.stringify(prof));ACC.syncT=Date.now()}
     else if(!cloud&&!hadLocal){const g=loadProf(GUEST);let moved=false;if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST);moved=true}
       if((!prof.name||prof.name==='車手')&&ACC.user&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);saveProf();await cloudSave(1);profChanged();
       toast(moved?'已把這台裝置的進度存進你的 Google 帳號':'登入成功！你的進度會自動存在雲端')}
     else{if(prof._ns){delete prof._ns;prof._t=Date.now()}saveProf();await cloudSave(1);if(wasOff)toast('雲端存檔已連上，進度同步完成')}
-  }catch(e){if(ACC.uid!==uid)return;const c=e&&e.code||'';
+  }catch(e){if(ACC.uid!==uid)return;const c=e&&e.code||'';ACC.err=c;
     if(!hadLocal){/* first sign-in on this device and the cloud is not ready: stay signed in, keep playing locally */
       const g=loadProf(GUEST);if(hasProgress(g)){g.q=prof.q;setProf(g);LS.del(GUEST)}prof._ns=1;prof._t=0;
       if((!prof.name||prof.name==='車手')&&ACC.user&&ACC.user.name)prof.name=ACC.user.name.slice(0,12);
@@ -723,10 +724,10 @@ async function gLogout(){if(!FB)return;try{await cloudSave(1)}catch(e){}try{awai
 const FRI='<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><circle cx="9" cy="8" r="3.6" fill="#8fd0ff"/><path d="M2.5 19c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6z" fill="#8fd0ff"/><circle cx="16.5" cy="9" r="2.8" fill="#ffa53a"/><path d="M14.2 13.6c.7-.2 1.5-.3 2.3-.3 2.7 0 4.8 1.7 5.3 4.7h-5.1c-.3-1.8-1.2-3.3-2.5-4.4z" fill="#ffa53a"/></svg>';
 const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 const accAva=()=>ACC.uid&&ACC.user&&ACC.user.photo?`<img src="${esc(ACC.user.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-const accLine=()=>ACC.st==='in'?(ACC.off?'<em class="gst off">☁ 未同步</em>':'<em class="gst">☁ 已同步</em>'):ACC.st==='sync'?'<em class="gst">☁ 同步中…</em>':'';
+const accLine=()=>ACC.st==='in'?(ACC.off?`<em class="gst off">☁ ${ACC.err==='permission-denied'||ACC.err==='not-found'?'雲端未開通':'未同步'}</em>`:'<em class="gst">☁ 已同步</em>'):ACC.st==='sync'?'<em class="gst">☁ 同步中…</em>':'';
 function accLobby(){if(!FB_CFG)return '';if(ACC.uid)return '';return `<button class="gsign" data-a="glogin" ${MM||ACC.st==='wait'?'disabled':''}>${GICON}<span>${ACC.st==='wait'?'登入中…':'使用 Google 帳號登入'}</span></button>`}
 function accBox(){if(!FB_CFG)return '';
-  if(ACC.uid){const u=ACC.user||{};return `<div class="accb"><span class="gi">${GICON}</span><div><b>${esc(u.name||'Google 帳號')}</b>${u.mail?`<small>${esc(u.mail)}</small>`:''}<small>${ACC.st==='sync'?'正在同步雲端進度…':ACC.off?'暫時連不上雲端，進度先存在這台裝置，連線後會自動同步':'進度已存在雲端，換手機或電腦登入都能接著玩'}</small></div><button class="ghost" data-a="glogout">登出</button></div>`}
+  if(ACC.uid){const u=ACC.user||{};return `<div class="accb"><span class="gi">${GICON}</span><div><b>${esc(u.name||'Google 帳號')}</b>${u.mail?`<small>${esc(u.mail)}</small>`:''}<small>${ACC.st==='sync'?'正在同步雲端進度…':ACC.off?(ACC.err==='permission-denied'||ACC.err==='not-found'?'雲端存檔還沒開通（Firebase 的 Firestore 規則還沒發布），進度只存在這台裝置，所以每台裝置的進度不一樣。開通後會自動合併成同一份':'暫時連不上雲端，進度先存在這台裝置，連線後會自動同步'):'進度已存在雲端，換手機或電腦登入都能接著玩'}</small></div><button class="ghost" data-a="glogout">登出</button></div>`}
   return `<div class="accb guest"><div><b>遊客模式</b><small>進度只存在這台裝置。登入 Google 帳號後，換手機或電腦都能接著玩。</small></div><button class="gsign" data-a="glogin" ${ACC.st==='wait'?'disabled':''}>${GICON}<span>${ACC.st==='wait'?'登入中…':'使用 Google 帳號登入'}</span></button></div>`}
 function accRefresh(){const a=ov.querySelector('.accb');if(a)a.outerHTML=accBox();const g=ov.querySelector('.lobby>.gsign');if(g)g.outerHTML=accLobby()||'<i hidden></i>';else if(ov.className==='lob'&&!ACC.uid&&FB_CFG){const l=ov.querySelector('.lobby');if(l)l.insertAdjacentHTML('beforeend',accLobby())}
   const q=ov.querySelector('.prof .gst');if(q)q.outerHTML=accLine()||'<i hidden></i>';else{const nb=ov.querySelector('.prof b');if(nb&&accLine())nb.insertAdjacentHTML('afterend',accLine())}
@@ -738,6 +739,8 @@ const srvNow=()=>Date.now()+SO.off;
 async function socialStart(){if(!FB||!ACC.uid||ACC.st!=='in'||SO.uid===ACC.uid)return;socialStop();SO.uid=ACC.uid;const F=FB.F,db=FB.db,uid=ACC.uid;
   await pubProfile(true);if(SO.uid!==uid)return;
   SO.unsub.push(F.onSnapshot(F.collection(db,'friends',uid,'list'),qs=>{const m={};qs.forEach(d=>{m[d.id]=d.data()});SO.friends=m;watchFriends();frRefresh()},()=>{}));
+  SO.unsub.push(F.onSnapshot(F.doc(db,'players',uid),d=>{if(!d.exists()||ACC.uid!==uid||ACC.st!=='in')return;let c;try{c=JSON.parse(d.data().data||'{}')}catch(e){return}
+    if((c._t||0)>(prof._t||0)+1000&&!(S==='race'||S==='grid')&&!DU){const q=QL;setProf(c);LS.set('nightline.acct.'+uid,JSON.stringify(prof));ACC.syncT=Date.now();ACC.dirty=0;if(QL!==q)setQL(q,true);accRefresh()}},()=>{}));
   let rq0=1;SO.unsub.push(F.onSnapshot(F.collection(db,'freq',uid,'in'),qs=>{const m={};qs.forEach(d=>{m[d.id]=d.data()});const nw=Object.keys(m).filter(k=>!SO.reqs[k]);SO.reqs=m;
     if(nw.length&&!(S==='race'||S==='grid'))toast(rq0&&nw.length>1?`你有 ${nw.length} 個好友申請，到「好友」看看`:`${m[nw[0]].name||'有人'} 想加你為好友，到「好友」同意吧`,5000);rq0=0;frRefresh();lobbyBadge()},()=>{}));
   SO.unsub.push(F.onSnapshot(F.query(F.collection(db,'rooms'),F.where('guest','==',uid),F.where('state','==','invite')),qs=>{let b=null;qs.forEach(d=>{const r=d.data();if(srvNow()-(r.at||0)<90000&&(!b||r.at>b.at))b={id:d.id,...r}});SO.invite=b;invRefresh();lobbyBadge()},()=>{}));
@@ -2163,7 +2166,7 @@ function musicTick(now){if(!AU0.musF)return;const want=S==='lobby'||S==='results
 function audioTick(){if(!ac)return;const now=ac.currentTime,dt=Math.min(.1,now-lastAT||0);lastAT=now;musicTick(now);
   const inRace=mode==='race'&&(S==='race'||S==='grid'||S==='results'),lobby=S==='lobby',P=engP();setEngTone(P);
   /* engine */
-  const on=inRace||lobby,r=gb.rpm,f0=r/60*P.fire,ld=gb.thr,rr=r/P.max;
+  const on=inRace||(lobby&&garOpen),r=gb.rpm,f0=r/60*P.fire,ld=gb.thr,rr=r/P.max;
   E.oscs.forEach((o,i)=>{o.frequency.setTargetAtTime(f0*o.mul,now,.03);E.gs[i].gain.setTargetAtTime(on?o.lv*(i===3?1.2-rr*.6:.6+rr*.5):0,now,.05)});
   E.lfoG.gain.setTargetAtTime(f0*(.045*(1-clamp(rr*2.5,0,1)))*(P.key==='rot'?1.6:1),now,.1);E.lfo.frequency.setTargetAtTime(P.key==='rot'?11:6.5,now,.2);
   E.lp.frequency.setTargetAtTime(380+P.tone.lp+rr*2000*(.45+.55*ld)+ld*900,now,.05);
@@ -2281,10 +2284,10 @@ const _sp=new THREE.Vector3(),_cf=new THREE.Vector3();function raysSync(){const 
   const vis=clamp((facing-.15)/.6,0,1)*clamp(1-oc*1.15,0,1)*(1-WX.rain)*clamp(el*8,0,1)*day,low=clamp(1.2-el*2.2,.35,1.2);rays.enabled=vis>.01;
   rays.uniforms.sunUV.value.set(_sp.x*.5+.5,_sp.y*.5+.5);rays.uniforms.str.value=vis*low;rays.uniforms.haze.value=vis*(.4+low*.6)*(.6+scene.fog.density*400);rays.uniforms.sunCol.value.copy(sun.color);rays.uniforms.asp.value=cam.aspect}
 function setQL(n,auto){QL=n;hiQ=QL>=1;qb.textContent='畫質：'+QN[QL];bloom.enabled=hiQ;gtao.enabled=QL===2;const hs=QL===2?48:40;Object.assign(sun.shadow.camera,{left:-hs,right:hs,top:hs,bottom:-hs});sun.shadow.camera.updateProjectionMatrix();const ms=QL===2?4096:2048;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-  resize();RU.wet.value=hiQ&&mode!=='race'?(mode==='pro'?1:.12):0;sun.castShadow=hiQ;if(!auto){FPSM.manual=1;try{prof.q=QL;saveProf()}catch(e){}}}
+  resize();RU.wet.value=hiQ&&mode!=='race'?(mode==='pro'?1:.12):0;sun.castShadow=hiQ;try{localStorage.setItem('nightline.q',QL)}catch(e){}if(!auto)FPSM.manual=1}
 const qb=$('q');qb.textContent='畫質：'+QN[QL];bloom.enabled=hiQ;qb.addEventListener('click',()=>setQL((QL+2)%3));
-const FPSM={t:0,n:0,manual:0,done:0};function fpsWatch(dt){if(FPSM.manual||FPSM.done>=4||mode!=='race'||S!=='race'){FPSM.t=0;FPSM.n=0;return}FPSM.t+=dt;FPSM.n++;if(FPSM.t>=4){const f=FPSM.n/FPSM.t;FPSM.t=0;FPSM.n=0;
-  if(QL===2&&f<32){setQL(1,true);FPSM.done++;sub={text:'畫面自動調整為「高」，以維持流暢',t:2.5}}else if(QL===1&&f<24){setQL(0,true);FPSM.done=2;sub={text:'畫面自動調整為「中」，以維持流暢',t:2.5}}else if(QL===0&&f<26&&RS>.56){RS=Math.max(.5,RS-.15);resize();FPSM.done++;sub={text:'畫面自動降低解析度，以維持流暢',t:2.5}}else FPSM.done=Math.max(FPSM.done,0)}}
+const FPSM={t:0,n:0,manual:0,done:0};function fpsWatch(dt){if(FPSM.manual||FPSM.done>=4||document.hidden||(mode==='race'&&S!=='race'&&S!=='lobby')){FPSM.t=0;FPSM.n=0;return}FPSM.t+=dt;FPSM.n++;if(FPSM.t>=4){const f=FPSM.n/FPSM.t;FPSM.t=0;FPSM.n=0;
+  const say=m=>{if(S==='race')sub={text:m,t:2.5}};if(QL===2&&f<32){setQL(1,true);FPSM.done++;say('畫面自動調整為「高」，以維持流暢')}else if(QL===1&&f<24){setQL(0,true);FPSM.done=2;say('畫面自動調整為「中」，以維持流暢')}else if(QL===0&&f<26&&RS>.56){RS=Math.max(.5,RS-.15);resize();FPSM.done++;say('畫面自動降低解析度，以維持流暢')}else FPSM.done=Math.max(FPSM.done,0)}}
 
 window.claude?.hot?.snapshot?.(()=>({frag:saved.frag}));
 function boot(d){saved.frag=!!(d&&d.frag);showTitle();requestAnimationFrame(loop)}
