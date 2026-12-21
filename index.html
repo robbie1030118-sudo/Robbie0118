@@ -68,7 +68,6 @@ header p{margin:6px 0 0;color:var(--mute)}
 .fdot{width:10px;height:10px;border-radius:50%;background:#4a5263;flex:none}.fdot.on{background:#38d67a;box-shadow:0 0 8px #38d67a}.fempty{color:var(--mute);text-align:center;padding:14px 0}
 .card.duel{text-align:center}.dwait{color:var(--mute);display:flex;align-items:center;justify-content:center;gap:10px}.dwait i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--acc);animation:dspin .8s linear infinite}@keyframes dspin{to{transform:rotate(360deg)}}
 #dinv{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);z-index:150;width:min(92vw,380px);padding:14px 16px;border-radius:16px;background:rgba(12,16,26,.97);border:1px solid rgba(255,165,58,.55);box-shadow:0 14px 40px rgba(0,0,0,.6);color:var(--ink);text-align:center;animation:dinv .3s ease-out}#dinv p{margin:4px 0 2px;font-size:16px}#dinv small{color:var(--mute)}#dinv div{display:flex;gap:10px;justify-content:center;margin-top:10px}#dinv button{min-width:96px}.dvs{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--acc);color:#1a1006;font:800 12px "Chakra Petch",sans-serif;letter-spacing:.08em}@keyframes dinv{from{transform:translate(-50%,-20px);opacity:0}}
-#nbBtn{display:none!important}body.imm.nbon #nbBtn{display:inline-block!important}
 .chtier{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chtier button{min-width:0;padding:8px 6px}.chtier button:not(.ghost){outline:2px solid var(--acc);outline-offset:1px}@media (max-width:560px){.chtier{grid-template-columns:repeat(3,1fr)}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:200;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;background:rgba(12,16,26,.96);border:1px solid rgba(255,255,255,.16);color:var(--ink);font:500 14.5px "Noto Sans TC",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .25s,transform .25s;word-break:break-all}#toast.on{opacity:1;transform:translate(-50%,0)}
 .ava svg{display:block;width:100%;height:100%}
@@ -265,7 +264,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 16px 40px;color:var(--mute);f
   <div id="pad">
     <div><div id="joy" role="application" aria-label="方向搖桿：左右滑轉向，往前推加速，往後拉煞車"><i></i></div><button data-k="l" aria-label="向左">◀</button><button data-k="r" aria-label="向右">▶</button></div>
     <div><button data-k="hb">甩尾</button><button data-k="d">煞車</button><button data-k="u">油門</button></div>
-    <div><button id="pitBtn" type="button">進站 P</button><button id="tyreBtn" type="button">輪胎 T</button><button id="camBtn" type="button">視角 C</button><button id="flashBtn" type="button">閃燈 L</button><button id="nbBtn" data-k="nb" type="button" aria-label="B">⚡</button></div>
+    <div><button id="pitBtn" type="button">進站 P</button><button id="tyreBtn" type="button">輪胎 T</button><button id="camBtn" type="button">視角 C</button><button id="flashBtn" type="button">閃燈 L</button></div>
   </div>
 
 </main>
@@ -847,12 +846,10 @@ function socialAct(a){
   if(a==='dquit'){if(DU){DU.done=true;closeRoom()}showTitle();return true}
   return false}
 /* ---- cheats (外掛): unlimited gold, unlock every car, super boost (not in 1v1 with friends), pick your rank ---- */
-const boostOK=k=>!!(prof.ch&&prof.ch.b)&&k!=='duel';
 function showCheats(){ov.className='';const C=prof.ch||{},own=CATALOG.filter(f=>prof.cars.includes(f.b)).length,all=own>=CATALOG.length,k=tierI(prof.rp);
   ov.innerHTML=`<div class="card wide chc"><h2>隱藏設定 <span>SECRET</span></h2>
   <div class="frow"><div class="fnm"><b>無限金幣</b><small>金幣快用完時會悄悄補回來，數字看起來很正常</small></div><button data-a="ch:g" class="${C.g?'':'ghost'}">${C.g?'已開啟 ✓':'開啟'}</button></div>
   <div class="frow"><div class="fnm"><b>全部車解鎖</b><small>車行 ${CATALOG.length} 台車全部擁有（現在有 ${own} 台）</small></div><button data-a="ch:c" ${all?'class="ghost" disabled':''}>${all?'已全部擁有 ✓':'全部解鎖'}</button></div>
-  <div class="frow"><div class="fnm"><b>超級加速</b><small>比賽中按住 B 鍵（平板按上方的 ⚡），極速高兩成、加速更快，不會跳字也不會震動。跟好友一對一時不能用</small></div><button data-a="ch:b" class="${C.b?'':'ghost'}">${C.b?'已開啟 ✓':'開啟'}</button></div>
   <h3 class="fh">直接升段位</h3><div class="chtier">${TIERS.map((t,i)=>`<button data-a="ch:r${i}" class="${i===k?'':'ghost'}">${tierName(i)}</button>`).join('')}</div>
   <div class="btns"><button data-a="name" class="ghost">返回個人資料</button><button data-a="title" class="ghost">返回大廳</button></div></div>`;ov.hidden=false}
 {let n=0,t0=0;document.addEventListener('click',e=>{if(!e.target.closest('.pcard .pava'))return;const now=Date.now();n=now-t0<2000?n+1:1;t0=now;if(n>=5){n=0;showCheats()}})}
@@ -861,7 +858,6 @@ function cheatAct(a){
   if(!a.startsWith('ch:'))return false;prof.ch=prof.ch||{};const x=a.slice(3);
   if(x==='g'){prof.ch.g=!prof.ch.g;toast(prof.ch.g?'無限金幣開啟！':'無限金幣關閉')}
   else if(x==='c'){let n=0;for(const f of CATALOG)if(!prof.cars.includes(f.b)){prof.cars.push(f.b);n++}toast('解鎖了 '+n+' 台車！到車庫看看吧')}
-  else if(x==='b'){prof.ch.b=!prof.ch.b;toast(prof.ch.b?'超級加速開啟！比賽中按住 B 鍵':'超級加速關閉')}
   else if(x[0]==='r'){const i=+x.slice(1);if(TIERS[i]){prof.rp=TIERS[i][1];toast('段位改成「'+TIERS[i][0]+'」');try{pubProfile()}catch(e){}}}
   try{sfx.jingle(true)}catch(e){}saveProf();showCheats();return true}
 let toastTm=0;function toast(m,ms=3800){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('on'),ms)}
@@ -1842,7 +1838,7 @@ function setupRace(kind){reset();rkind=kind;laps=kind==='duel'?1:curTrack.laps[k
   grid.forEach((r,k)=>{r.o.g.visible=true;const row=k>>1,col=k&1;r.p=-(10+row*9+col*4.5);r.lat=col?2.6:-2.6;r.prevLat=r.lat;r.v=0;{const t0=rkind==='rank'?tierI(prof.rp):0,tb=t0<=5?t0:5+(t0-5)*.6;r.skill=r===player?1:Math.min(1.12,.96+rnd()*.1+tb*.012);r.vmax=82+rnd()*7+tb*.5;r.acc=9.5+rnd()*3.5+tb*.15}r.bias=(rnd()-.5)*3.2;r.lineK=.45+rnd()*.5;r.fq=.05+rnd()*.12;r.lf=.04+rnd()*.09;r.ph=rnd()*6.3;r.errT=0;r.agg=.85+rnd()*.75;
     r.tyre=recTyre();r.pit=0;r.want=false;r.newTyre=null;r.box=PITBOX[racers.indexOf(r)];r.risk=rnd()*.16;r.stops=0;r.aq=0;r.stopT=0});
   car=player.o;s=modP(player.p);px=player.lat;v=0;camTh=at(s).th;cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null}
-function startRace(n){document.body.classList.toggle('nbon',boostOK(n));setupRace(n);pudPlace();AQ.t=0;AQ.said=0;RB.t=0;RB.was=0;MP.yel=0;TW.fill(100);DMG.f=DMG.r=DMG.said=0;HELI.on=0;HELI.t=10+rnd()*10;HELI.g.visible=false;trapShow=null;ST.lp=null;Object.assign(ST,{top:0,ovt:0,gl:0,gb:0,off:0,pos:0,pop:null,fw:0,wasOff:false});launchT=0;SEC.k=-1;SEC.show=null;SEC.prev=0;PS.clear();SK.clear();BG.heat=0;ov.className='';S='grid';cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null;
+function startRace(n){setupRace(n);pudPlace();AQ.t=0;AQ.said=0;RB.t=0;RB.was=0;MP.yel=0;TW.fill(100);DMG.f=DMG.r=DMG.said=0;HELI.on=0;HELI.t=10+rnd()*10;HELI.g.visible=false;trapShow=null;ST.lp=null;Object.assign(ST,{top:0,ovt:0,gl:0,gb:0,off:0,pos:0,pop:null,fw:0,wasOff:false});launchT=0;SEC.k=-1;SEC.show=null;SEC.prev=0;PS.clear();SK.clear();BG.heat=0;ov.className='';S='grid';cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null;
   sub={text:`${RKN[rkind]}・${curTrack.zh}・${(TOTAL/1000).toFixed(1)} km・${laps} 圈`,t:3.6};radio={t:7,text:(WX.wet>.3?'賽道是濕的，全場用雨胎起跑。':'目前天氣：'+wLabel()+'。')+'　P 進站・T 選輪胎・C 視角・L 閃燈'};go()}
 const fmtL=t=>t==null?'--:--.-':`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 const order=()=>racers.slice().sort((a,b)=>b.p-a.p);
@@ -1872,14 +1868,13 @@ function raceUpdate(dt){shake=Math.max(0,shake-dt*1.2);if(sub){sub.t-=dt;if(sub.
       const la=k*pl.v*pl.v,lim=12.5*gr*1.3*(1+.5*dm)*hd;pl.lat-=la*.35/gr*(1-.55*dm)*dt;plSlip=clamp(Math.abs(la)/lim-.78,0,1)*2.6+(keys.d&&pl.v>45?.22:0)+(launchT>0&&keys.u?launchT*.55:0);launchT-=dt;
       if(Math.abs(la)>lim){pl.lat-=Math.sign(k)*(Math.abs(la)-lim)*.3*dt;shake=Math.max(shake,.07);if(!pl.slideMsg&&gr<.8){pl.slideMsg=1;radio={t:3,text:'輪胎抓不住地面！乾胎在濕地很危險，放慢或進站。'}}}
       if(pl.tyre==='slick'&&WX.wet>.5&&pl.v>50){pl.aq=lerp(pl.aq,(rnd()-.5)*2,Math.min(1,dt*2));pl.lat+=pl.aq*WX.wet*(pl.v-50)*.09*dt}
-      const NB=boostOK(rkind)&&keys.nb&&S==='race';
-      const vcap=(NB?1.2:1)*car.sp.max*(pl.tyre==='wet'?.94:1)*(1-.06*WX.wet)*(1-.07*DMG.f-.03*DMG.r);
-      if(NB)pl.v+=8*dt;if(keys.u)pl.v+=car.sp.acc*(1-sp*.55)*(.55+.45*gr)*dt;else if(keys.d)pl.v-=16*gr*(pl.brk||1)*dt;else pl.v-=(1.8+sp*3)*dt;if(pl.v>vcap)pl.v=Math.max(vcap,pl.v-6*dt);if(TERR)pl.v-=9.81*slopeAt(s0)*.55*dt}
+      const vcap=car.sp.max*(pl.tyre==='wet'?.94:1)*(1-.06*WX.wet)*(1-.07*DMG.f-.03*DMG.r);
+      if(keys.u)pl.v+=car.sp.acc*(1-sp*.55)*(.55+.45*gr)*dt;else if(keys.d)pl.v-=16*gr*(pl.brk||1)*dt;else pl.v-=(1.8+sp*3)*dt;if(pl.v>vcap)pl.v=Math.max(vcap,pl.v-6*dt);if(TERR)pl.v-=9.81*slopeAt(s0)*.55*dt}
     else{pl.v=Math.max(0,pl.v-8*dt);steer*=.9;driftCtl(dt,0);if(!pl.pit)pl.lat+=(RL[idxS(s0)]-pl.lat)*dt}
     const i=idxS(s0),BL=BLt[i],BR=BRt[i];{const al=Math.abs(pl.lat);plSurf=pl.pit?'':al>7.3?'off':al>5.85&&Math.abs(KS[i])>1/300?'kerb':'';if(plSurf&&pl.v>12)shake=Math.max(shake,plSurf==='kerb'?.05:.07)}if(S!=='race')plSlip=0;
     if(!pl.pit){if(Math.abs(pl.lat)>6.6&&pl.v>14){pl.v-=(Math.abs(pl.lat)>7.4?20:9)*dt;shake=Math.max(shake,.08)}
       if(pl.lat<-BL+1.2||pl.lat>BR-1.2){pl.lat=clamp(pl.lat,-BL+1.2,BR-1.2);if(pl.v>10){pl.v-=30*dt;shake=Math.max(shake,.2);spark(Math.sign(pl.lat));gb.scrape=.15;DMG.f=Math.min(1,DMG.f+dt*.05*(pl.v/40));DMG.r=Math.min(1,DMG.r+dt*.03*(pl.v/40))}}}
-    pl.v=clamp(pl.v,0,car.sp.max*(boostOK(rkind)?1.2:1));pl.p+=pl.v*dt;latV=lerp(latV,(pl.lat-ox)/Math.max(dt,1e-4),Math.min(1,dt*6));
+    pl.v=clamp(pl.v,0,car.sp.max);pl.p+=pl.v*dt;latV=lerp(latV,(pl.lat-ox)/Math.max(dt,1e-4),Math.min(1,dt*6));
     for(const r of racers){if(r===pl||r.net)continue;const ds=r.p-pl.p,dl=r.lat-pl.lat;if(Math.abs(ds)<5.1&&Math.abs(dl)<2.05&&!(r.pit===2||pl.pit===2)){const push=(2.05-Math.abs(dl))/2*(dl>=0?1:-1);if(!r.pit)r.lat+=push;if(!pl.pit)pl.lat-=push;
       if(ds>0)pl.v=Math.min(pl.v,r.v*.97);else r.v=Math.min(r.v,pl.v*.97);if(hitCd<=0){hitCd=.4;shake=.25;sfx.clang(.8);const rv=Math.abs(pl.v-r.v)+6;if(rv>16&&S==='race'&&raceT>6)MP.yel=10;if(ds>0)DMG.f=Math.min(1,DMG.f+.012*rv);else DMG.r=Math.min(1,DMG.r+.012*rv);dmgMsg()}}}
     {const ln=Math.floor(pl.p/TOTAL);if(ln>pl.lapN){if(pl.lapN>=0&&S==='race')lapTimes.push(raceT-pl.lapT0);pl.lapN=ln;pl.lapT0=raceT}}
@@ -2275,8 +2270,8 @@ function loop(now){immTick();const raw=Math.max(0,(now-last)/1000),dt=Math.min(.
     RU.rMat.value.copy(refl.material.uniforms.textureMatrix.value).multiply(invMW.copy(refl.matrixWorld).invert())}
   skyM.position.copy(cam.position);if(mtnG&&mode==='race')mtnG.position.set(cam.position.x,TERR?TERR.low:0,cam.position.z);fpsWatch(Math.min(.25,raw));raysSync();{const e0=renderer.toneMappingExposure;renderer.toneMappingExposure=e0*EXPK;composer.render();renderer.toneMappingExposure=e0}overlay();audioTick();requestAnimationFrame(loop)}
 const stx=()=>keys.ax!=null?keys.ax:(keys.r?1:0)-(keys.l?1:0);
-const KM={b:'nb',B:'nb',' ':'hb',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
-const KC={KeyB:'nb',Space:'hb',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'},keyOf=e=>KC[e.code]||KM[e.key],isKey=(e,c)=>e.code==='Key'+c||e.key===c||e.key===c.toLowerCase();
+const KM={' ':'hb',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
+const KC={Space:'hb',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'},keyOf=e=>KC[e.code]||KM[e.key],isKey=(e,c)=>e.code==='Key'+c||e.key===c||e.key===c.toLowerCase();
 addEventListener('keydown',e=>{const inBtn=e.target.closest&&e.target.closest('button'),play=['intro','drive','cut','crash','grid','race'].includes(S),lock=play||['fade','chapter','end','results'].includes(S);
   const k=keyOf(e);if(k&&play&&!inBtn){keys[k]=true;e.preventDefault()}
   if(mode==='race'&&!inBtn){if(isKey(e,'P')){togglePit();e.preventDefault()}if(isKey(e,'T')){toggleTyre();e.preventDefault()}if(isKey(e,'L')&&S==='race'){headFlash();e.preventDefault()}if(isKey(e,'C')&&(S==='race'||S==='grid')){viewM=(viewM+1)%3;sub={text:'視角：'+CAMN[viewM],t:1.2};sfx.tick(.04,1500);e.preventDefault()}}
