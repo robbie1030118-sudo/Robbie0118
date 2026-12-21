@@ -2254,14 +2254,15 @@ function loop(now){immTick();const raw=Math.max(0,(now-last)/1000),dt=Math.min(.
   skyM.position.copy(cam.position);if(mtnG&&mode==='race')mtnG.position.set(cam.position.x,TERR?TERR.low:0,cam.position.z);fpsWatch(Math.min(.25,raw));raysSync();{const e0=renderer.toneMappingExposure;renderer.toneMappingExposure=e0*EXPK;composer.render();renderer.toneMappingExposure=e0}overlay();audioTick();requestAnimationFrame(loop)}
 const stx=()=>keys.ax!=null?keys.ax:(keys.r?1:0)-(keys.l?1:0);
 const KM={' ':'hb',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
+const KC={Space:'hb',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'},keyOf=e=>KC[e.code]||KM[e.key],isKey=(e,c)=>e.code==='Key'+c||e.key===c||e.key===c.toLowerCase();
 addEventListener('keydown',e=>{const inBtn=e.target.closest&&e.target.closest('button'),play=['intro','drive','cut','crash','grid','race'].includes(S),lock=play||['fade','chapter','end','results'].includes(S);
-  const k=KM[e.key];if(k&&play&&!inBtn){keys[k]=true;e.preventDefault()}
-  if(mode==='race'&&!inBtn){if(e.key==='p'||e.key==='P'){togglePit();e.preventDefault()}if(e.key==='t'||e.key==='T'){toggleTyre();e.preventDefault()}if((e.key==='l'||e.key==='L')&&S==='race'){headFlash();e.preventDefault()}if((e.key==='c'||e.key==='C')&&(S==='race'||S==='grid')){viewM=(viewM+1)%3;sub={text:'視角：'+CAMN[viewM],t:1.2};sfx.tick(.04,1500);e.preventDefault()}}
-  if((e.key===' '||e.key==='Enter')&&!inBtn&&play){e.preventDefault();adv()}
+  const k=keyOf(e);if(k&&play&&!inBtn){keys[k]=true;e.preventDefault()}
+  if(mode==='race'&&!inBtn){if(isKey(e,'P')){togglePit();e.preventDefault()}if(isKey(e,'T')){toggleTyre();e.preventDefault()}if(isKey(e,'L')&&S==='race'){headFlash();e.preventDefault()}if(isKey(e,'C')&&(S==='race'||S==='grid')){viewM=(viewM+1)%3;sub={text:'視角：'+CAMN[viewM],t:1.2};sfx.tick(.04,1500);e.preventDefault()}}
+  if((e.key===' '||e.code==='Space'||e.key==='Enter')&&!inBtn&&play){e.preventDefault();adv()}
   else if((k||e.key===' ')&&lock&&!inBtn)e.preventDefault()});
 $('flashBtn')?.addEventListener('pointerdown',e=>{e.preventDefault();if(S==='race')headFlash()});
 $('camBtn')?.addEventListener('pointerdown',e=>{e.preventDefault();if(S==='race'||S==='grid'){viewM=(viewM+1)%3;sub={text:'視角：'+CAMN[viewM],t:1.2}}});
-addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=false});
+addEventListener('keyup',e=>{const k=keyOf(e);if(k)keys[k]=false;const k2=KM[e.key];if(k2)keys[k2]=false});
 addEventListener('blur',()=>{keys={}});
 hc.addEventListener('pointerdown',()=>adv());
 const TB={},JY={};
