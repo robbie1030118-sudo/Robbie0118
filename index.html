@@ -2501,7 +2501,7 @@ function setupRace(kind){reset();rkind=kind;laps=kind==='duel'||kind==='tut'?1:c
     r.tyre=recTyre();r.pit=0;r.want=false;r.newTyre=null;r.box=PITBOX[racers.indexOf(r)];r.risk=rnd()*.16;r.stops=0;r.aq=0;r.stopT=0});
   car=player.o;s=modP(player.p);px=player.lat;v=0;camTh=at(s).th;cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null}
 function startRace(n){setupRace(n);BST.hold=BST.ch=BST.on=BST.used=0;pudPlace();AQ.t=0;AQ.said=0;RB.t=0;RB.was=0;MP.yel=0;TW.fill(100);DMG.f=DMG.r=DMG.said=0;HELI.on=0;HELI.t=10+rnd()*10;HELI.g.visible=false;trapShow=null;ST.lp=null;Object.assign(ST,{top:0,ovt:0,gl:0,gb:0,off:0,pos:0,pop:null,fw:0,wasOff:false});launchT=0;SEC.k=-1;SEC.show=null;SEC.prev=0;PS.clear();SK.clear();BG.heat=0;ov.className='';S='grid';cd=0;raceT=0;lastSect=sectS&&sectS[0]?sectS[0][1]:'主直道';finishOrder=null;
-  sub={text:`${RKN[rkind]}・${curTrack.zh}・${(TOTAL/1000).toFixed(1)} km・${laps} 圈`,t:3.6};radio={t:7,text:(WX.wet>.3?'賽道是濕的，全場用雨胎起跑。':'目前天氣：'+wLabel()+'。')+'　P 進站・T 選輪胎・C 視角・L 閃燈'};go()}
+  sub={text:`${RKN[rkind]}・${curTrack.zh}・${(TOTAL/1000).toFixed(1)} km・${laps} 圈`,t:3.6};radio={t:7,text:(WX.wet>.3?'賽道是濕的，全場用雨胎起跑。':'目前天氣：'+wLabel()+'。')+(COARSE.matches?'上面的按鈕：進站、換輪胎、換視角、閃燈。':'　P 進站・T 選輪胎・C 視角・L 閃燈')};go()}
 const fmtL=t=>t==null?'--:--.-':`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
 const order=()=>racers.slice().sort((a,b)=>b.p-a.p);
 function showResults(){ov.className='';if(rkind==='tut'&&finishOrder&&finishOrder[0]!==player){finishOrder.splice(finishOrder.indexOf(player),1);finishOrder.unshift(player)}const rows=finishOrder.map((r,i)=>`<tr${r===player?' class="me"':''}><td>${i+1}</td><td>${esc(dn(r))}${r.hum?' <small class="hum">真人</small>':''}</td><td>${bn(r.f)} ${mn(r.f)}</td><td>#${r.f.n}</td><td>${r.stops}</td></tr>`).join('');
@@ -2646,7 +2646,11 @@ function raceOverlay(){secTick();trapDraw();if(MP.yel>0&&S==='race'){const fx=26
   if(player.pit===2){const pr=clamp(player.stopT/PIT_T,0,1);hx.fillStyle='rgba(6,8,14,.86)';rr(W/2-160,190,320,96,12);hx.fill();
     txt('進站換胎中',W/2,218,`700 18px ${FT}`,'#fff','center');hx.fillStyle='rgba(255,255,255,.12)';hx.fillRect(W/2-130,232,260,8);hx.fillStyle='#ffa53a';hx.fillRect(W/2-130,232,260*pr,8);
     const nt=player.newTyre;tyreBadge(W/2-92,264,nt);txt('換上 '+(nt==='wet'?'雨胎 WET':'乾胎 SLICK')+'　（T 切換）',W/2-78,269,`500 13px ${FT}`,'#cfd5e0')}
-  if(radio){hx.font=`500 15px ${FT}`;const tw=Math.min(W-420,hx.measureText(radio.text).width);hx.fillStyle='rgba(6,8,14,.84)';rr(W/2-tw/2-44,H-74,tw+62,36,9);hx.fill();
+  if(radio&&immOn&&padGap){const F=`500 14px ${FT}`,[a,b]=padGap,mx=b-a-44,L=[''];hx.font=F;
+    for(const w of radio.text.match(/[A-Za-z0-9.#%+\-]+|./gu)||[]){const q=L[L.length-1]+w;if(hx.measureText(q).width>mx&&!/[，。：、！？）」]/.test(w))L.push(w.trim());else L[L.length-1]=q}
+    const tw=Math.max(...L.map(q=>hx.measureText(q).width)),h=17+19*L.length,c=(a+b)/2,y=H-38-h;hx.fillStyle='rgba(6,8,14,.84)';rr(c-tw/2-22,y,tw+44,h,9);hx.fill();hx.strokeStyle='rgba(255,165,58,.6)';hx.lineWidth=1.2;hx.stroke();
+    hx.fillStyle='#ffa53a';hx.beginPath();hx.arc(c-tw/2-8,y+18,4.5,0,6.3);hx.fill();L.forEach((q,i)=>txt(q,c-tw/2+6,y+23+i*19,F,'#eef1f6'))}
+  else if(radio){hx.font=`500 15px ${FT}`;const tw=Math.min(W-420,hx.measureText(radio.text).width);hx.fillStyle='rgba(6,8,14,.84)';rr(W/2-tw/2-44,H-74,tw+62,36,9);hx.fill();
     hx.strokeStyle='rgba(255,165,58,.6)';hx.lineWidth=1.2;hx.stroke();hx.fillStyle='#ffa53a';hx.beginPath();hx.arc(W/2-tw/2-24,H-56,5,0,6.3);hx.fill();txt(radio.text,W/2-tw/2-10,H-51,`500 15px ${FT}`,'#eef1f6')}
   drawDrift();if(sub)subtitle(sub.text)}
 
@@ -2922,13 +2926,14 @@ function audioTick(){if(!ac)return;const now=ac.currentTime,dt=Math.min(.1,now-l
 let last=performance.now();
 const COARSE=matchMedia('(pointer:coarse)');let immOn=false;
 function immTick(){const w=COARSE.matches&&mode==='race'&&ov.hidden;if(w!==immOn){immOn=w;document.body.classList.toggle('imm',w);if(w){scrollTo(0,0);requestAnimationFrame(layPad)}else for(const e of padEls())e.style.cssText=''}}
+let padGap=null;
 const padEls=()=>[$('joy'),document.querySelector('#pad [data-k=u]'),document.querySelector('#pad [data-k=d]'),$('pad').children[2]];
 /* speedometer: centre (842,428), outer radius 100 in the 960x540 HUD; gas and brake sit just left of it, joystick where the minimap was */
 function layPad(){if(!immOn)return;const r=stage.getBoundingClientRect(),k=r.width/960,vw=innerWidth,vh=innerHeight,[J,g,b,U]=padEls(),cl=(x,a,z)=>Math.max(a,Math.min(z,x));
   const spL=r.left+742*k,spCy=r.top+428*k,spB=r.top+528*k,gs=Math.round(cl(104*k,84,140)),bs=Math.round(gs*.74),js=Math.round(cl(176*k,118,210));
   const put=(e,x,y,w)=>{e.style.cssText=`left:${Math.round(cl(x,4,vw-w-4))}px;top:${Math.round(cl(y,4,vh-w-4))}px;width:${w}px;height:${w}px;right:auto;bottom:auto`};
   put(g,spL-10-gs,spCy-gs/2+4,gs);put(b,spL-10-gs-12-bs,spCy-bs/2+gs*.36,bs);put(J,r.left+14*k,spB-js,js);
-  U.style.cssText=`top:${Math.round(r.top+8*k)}px`}
+  U.style.cssText=`top:${Math.round(r.top+8*k)}px`;padGap=[14+js/k+8,(spL-10-gs-12-bs-r.left)/k-8]}
 addEventListener('resize',()=>requestAnimationFrame(layPad));
 {const fsb=document.getElementById('fsb'),de=document.documentElement,req=de.requestFullscreen||de.webkitRequestFullscreen;if(fsb&&req&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&COARSE.matches){fsb.hidden=false;fsb.onclick=()=>{const fe=document.fullscreenElement||document.webkitFullscreenElement;try{if(fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=req.call(de);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}}}
 function loop(now){requestAnimationFrame(loop);immTick();const raw=Math.max(0,(now-last)/1000),dt=Math.min(.05,raw),fr=Math.min(.15,raw),ns=Math.max(1,Math.ceil(fr/.05-1e-6));last=now;T+=dt;mmTick(dt);if(mode==='race'){for(let i=0;i<ns;i++)raceUpdate(fr/ns);raceSync(dt)}else{update(dt);sync(dt)}gearTick(dt);
