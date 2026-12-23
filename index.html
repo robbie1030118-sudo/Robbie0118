@@ -1039,7 +1039,7 @@ function detailSync(dt){if(!player)return;const racing=mode==='race'&&(S==='race
   BODY.pitch+=(tp-BODY.pitch)*Math.min(1,dt*7);BODY.roll+=(tr-BODY.roll)*Math.min(1,dt*7);
   for(const r of racers){const g=r.o.g;g.rotation.order='YXZ';if(r===player){g.rotation.x=BODY.pitch+(r.o.slp||0);g.rotation.z=BODY.roll;continue}
     const dv=(r.v-(r._pv??r.v))/Math.max(dt,1e-3),dl=(r.lat-(r._pl??r.lat))/Math.max(dt,1e-3);r._pv=r.v;r._pl=r.lat;r._ac=(r._ac||0)+(dv-(r._ac||0))*Math.min(1,dt*5);r._lv=(r._lv||0)+(dl-(r._lv||0))*Math.min(1,dt*4);
-    g.rotation.x=(racing?clamp(-r._ac*.003,-.02,.035):0)+(r.o.slp||0);g.rotation.z=racing?clamp(r._lv*.012,-.03,.03):0;r.o.tail.emissiveIntensity=racing&&r._ac<-4?6.5:2.2}
+    g.rotation.x=(racing?clamp(-r._ac*.003,-.02,.035):0)+(r.o.slp||0);g.rotation.z=racing?clamp(r._lv*.012,-.03,.03):0;r.o.tail.emissiveIntensity=racing&&r._ac<-4?brkGlow(g):2.2}
   /* tyre temps (°C) */
   if(S==='grid'&&cd<.1)TT.fill(82);
   if(racing){const amb=16+todDay*9-wet*6,sl=Math.max(driftM>.2?driftM:0,plSlip),sp=v/84,thr=keys.u?1:0;
@@ -1138,6 +1138,8 @@ function worldSync(dt){if(!player)return;const pg=player.o.g;
   const bOk=(mode==='race'||S==='lobby')&&todDay>.55&&WX.rain<.05;BIRD.t-=dt;if(BIRD.t<=0){BIRD.t=25+rnd()*30;if(bOk){const a=rnd()*6.283,c=cam.position;BIRD.g.position.set(c.x+Math.cos(a)*260,c.y+55+rnd()*45,c.z+Math.sin(a)*260);BIRD.vel.set(-Math.cos(a+(rnd()-.5)*.8),0,-Math.sin(a+(rnd()-.5)*.8)).multiplyScalar(14);BIRD.g.visible=true}}
   if(BIRD.g.visible){BIRD.g.position.addScaledVector(BIRD.vel,dt);BIRD.g.position.y+=Math.sin(T*.4)*dt;BIRD.g.lookAt(BIRD.g.position.x+BIRD.vel.x,BIRD.g.position.y,BIRD.g.position.z+BIRD.vel.z);
     for(const o of BIRD.bs){const f=Math.sin(T*9+o.ph)*.7;o.l.rotation.z=f;o.r.rotation.z=-f}if(BIRD.g.position.distanceTo(cam.position)>420||!bOk)BIRD.g.visible=false}}
+/* brake light strength by distance: a strong glow far away, no wide halo on cars close to the camera */
+function brkGlow(g){return 3.6+2.9*clamp((g.position.distanceTo(cam.position)-7)/30,0,1)}
 function applyCar(){const ex=EXTRA.find(x=>x.b===prof.car);if(MZR&&SLOT>=0){const want=ex?(XR[ex.b]||(XR[ex.b]=(()=>{const o=makeProto(ex);return{f:ex,o,p:0,v:0,lat:0,prevLat:0,skill:1,vmax:80,acc:10,bias:0}})())):MZR,old=racers[SLOT];
     if(old!==want){scene.remove(old.o.g);scene.add(want.o.g);want.o.g.visible=old.o.g.visible;for(const k of['p','v','lat','prevLat','tyre','box','pit','lapN','lapT0'])want[k]=old[k];want.o.g.position.copy(old.o.g.position);want.o.g.rotation.copy(old.o.g.rotation);racers[SLOT]=want;if(player===old){const sp=old.o.spots||[];for(const l of sp){want.o.g.add(l);want.o.g.add(l.target)}want.o.spots=sp;old.o.spots=[];player=want}}}
   let r=racers.find(x=>x.f.b===prof.car)||racers[SLOT]||racers.find(x=>x.f.player);if(r!==player&&player){const sp=player.o.spots||[];for(const l of sp){r.o.g.add(l);r.o.g.add(l.target)}r.o.spots=sp;player.o.spots=[];player=r}
@@ -2190,7 +2192,7 @@ const _sf=new THREE.Vector3(),_sc=new THREE.Vector3(),_lx=new THREE.Vector3(),_l
 function raceSync(dt){const lead=Math.max(...racers.map(r=>r.p)),frac=clamp(lead/(laps*TOTAL),0,1),hour=S==='lobby'?10:morn()?7.5+2*frac:(16+24*frac)%24;setTOD(hour);
   for(const r of racers){const sv=modP(r.p);let yaw;if(r===player)yaw=-steer*.05-driftA-clamp(latV/Math.max(r.v,8),-.12,.12);else yaw=-clamp((r.lat-r.prevLat)/Math.max(dt,1e-3)/Math.max(r.v,8),-.15,.15);
     place(r.o,sv,r.lat,yaw);spin(r.o,r.v,dt,r===player?-steer*.3+driftA*.8:0)}
-  player.o.tail.emissiveIntensity=keys.d&&S==='race'?6:2.2;flameSync(dt);detailSync(dt);worldSync(dt);
+  player.o.tail.emissiveIntensity=keys.d&&S==='race'?brkGlow(player.o.g):2.2;flameSync(dt);detailSync(dt);worldSync(dt);
   if(lightF>0){const fl=lightF*(rnd()<.25?.3:1);hemi.intensity+=fl*2.6;skyU.top.value.lerp(new THREE.Color(0xdfe6ff),fl*.6);skyU.hor.value.lerp(new THREE.Color(0xeef2ff),fl*.5);lightF=Math.max(0,lightF-dt*3.2)}
   gantryM.forEach((m,j)=>m.emissiveIntensity=S==='grid'&&cd>.6+j*.6?8:0);
   const a=at(s),yaw=-steer*.05-driftA*.35;let d=a.th+yaw*.6-camTh;d=Math.atan2(Math.sin(d),Math.cos(d));camTh+=d*Math.min(1,dt*6);
